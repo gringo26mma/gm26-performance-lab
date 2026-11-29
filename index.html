@@ -301,20 +301,101 @@
 
   </main>
 
-  <footer class="max-w-3xl mx-auto px-4 pt-8 text-center text-xs text-neutral-500 space-y-1">
+  <footer class="max-w-3xl mx-auto px-4 pt-8 text-center text-xs text-neutral-500 space-y-2">
     <p class="font-semibold text-neutral-400">GM26 PERFORMANCE LAB • Gran Santa Fe, Mérida, Yucatán</p>
     <p>WhatsApp: +52 999 691 1437 • Instagram: @gringo_moutombo</p>
+    <div class="pt-2">
+      <button type="button" id="coach-mode-trigger" onclick="toggleCoachAuth()" class="text-[11px] text-neutral-600 hover:text-[#D4AF37] transition px-3 py-1 rounded-full border border-neutral-900 hover:border-neutral-700">
+        🔒 Mode Coach
+      </button>
+    </div>
   </footer>
+
+  <!-- Coach PIN & Control Modal / Drawer -->
+  <div id="coach-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#141414] border border-neutral-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-[#D4AF37] font-bold">GM26 Admin</span>
+          <h3 class="text-lg font-bold text-white uppercase">Gestion Directe des Créneaux</h3>
+        </div>
+        <button type="button" onclick="closeCoachModal()" class="text-neutral-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="coach-pin-view" class="space-y-3">
+        <p class="text-xs text-neutral-300">Entre ton code PIN Coach (par défaut : <strong class="text-[#D4AF37]">2626</strong>) pour activer le verrouillage direct des créneaux sur la grille.</p>
+        <div class="flex gap-2">
+          <input type="password" inputmode="numeric" maxlength="6" id="coach-pin-input" placeholder="Code PIN (2626)" class="flex-1 rounded-xl bg-neutral-900 border border-neutral-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+          <button type="button" onclick="verifyCoachPin()" class="gold-btn px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider">Entrer</button>
+        </div>
+        <p id="coach-pin-error" class="hidden text-xs text-red-400">Code PIN incorrect.</p>
+      </div>
+
+      <!-- Active Coach Panel -->
+      <div id="coach-active-view" class="hidden space-y-4">
+        <div class="rounded-xl bg-emerald-950/40 border border-emerald-700/40 p-3 text-xs text-emerald-200 space-y-1">
+          <div class="font-bold">✅ Mode Coach Actif</div>
+          <p class="text-[11px] text-emerald-300/90">Appuie directement sur n'importe quel créneau dans l'étape 3 pour le passer en <strong>Ocupado / Libre</strong> en 1 clic.</p>
+        </div>
+
+        <!-- Optional GitHub Auto-Sync -->
+        <div class="rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">⚡ Publication auto en direct (GitHub)</span>
+            <span id="gh-sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-400">Non connecté</span>
+          </div>
+          <p class="text-[11px] text-neutral-400 leading-relaxed">
+            Colle ton token GitHub (<em>Fine-grained token</em> avec accès <strong>Contents: Read & Write</strong> sur <code class="text-neutral-300">gm26-performance-lab</code>) une seule fois : chaque clic sur un créneau mettra à jour le site public pour tous tes clients automatiquement.
+          </p>
+          <div class="flex gap-2">
+            <input type="password" id="gh-token-input" placeholder="github_pat_..." class="flex-1 rounded-lg bg-neutral-950 border border-neutral-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
+            <button type="button" onclick="saveGithubToken()" class="px-3.5 py-2 rounded-lg bg-[#D4AF37] text-black font-bold text-xs">Sauver</button>
+          </div>
+          <div id="gh-push-status" class="text-[11px] text-neutral-400"></div>
+        </div>
+
+        <!-- Booked Slots List & Export -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-neutral-300">Créneaux actuellement bloqués (<span id="booked-count">0</span>) :</span>
+            <button type="button" onclick="downloadUpdatedHtml()" class="text-[11px] text-[#D4AF37] underline hover:text-[#F3E5AB]">Télécharger index.html</button>
+          </div>
+          <div id="coach-booked-list" class="max-h-36 overflow-y-auto space-y-1.5 text-xs"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-neutral-800">
+          <button type="button" onclick="logoutCoach()" class="text-xs text-red-400 hover:text-red-300">Quitter le Mode Coach</button>
+          <button type="button" onclick="closeCoachModal()" class="gold-btn px-4 py-2 rounded-lg text-xs uppercase">Fermer & Voir Grille</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
-    // LIVE GOOGLE SHEETS CONNECTION ("GM26 - Créneaux Réservés")
-    // Columns: A = Date (YYYY-MM-DD) | B = Créneau (HH:MM - HH:MM) | C = Client
+    // DIRECT COACH BOOKING MANAGEMENT (1-Tap Toggle + Optional GitHub Auto-Sync)
     // =========================================================================
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSfdCyv37h7sRPcHzMmOeo8kYPNXQD2VBIPtfaYaeiChfLyglRbrpHCyXkO_OpNUdYcG8EcKB3QgK-u/pub?gid=0&single=true&output=csv";
-    let BOOKED_SLOTS = [
+    const DEFAULT_BOOKED_SLOTS = [
       "2026-12-07|06:00 - 06:50"
     ];
+    const COACH_PIN = "2626";
+    const STORAGE_KEY_SLOTS = "gm26_booked_slots_v1";
+    const STORAGE_KEY_GH_TOKEN = "gm26_gh_token_v1";
+    const GH_REPO = "gringo26mma/gm26-performance-lab";
+    const GH_FILE_PATH = "index.html";
+
+    let isCoachMode = false;
+    let BOOKED_SLOTS = (() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_SLOTS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_BOOKED_SLOTS];
+    })();
 
     const WHATSAPP_NUMBER = "529996911437";
 
@@ -627,126 +708,189 @@
       }
     ];
 
-    // Fetch live booked slots from Google Sheets CSV
-    async function loadBookedSlotsFromSheet() {
+    function persistBookedSlots() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SLOTS, JSON.stringify(BOOKED_SLOTS));
+      } catch (e) {}
+      renderCoachBookedList();
+      syncToGithubIfConfigured();
+    }
+
+    function toggleCoachAuth() {
+      const modal = document.getElementById('coach-modal');
+      modal.classList.remove('hidden');
+      if (isCoachMode) {
+        document.getElementById('coach-pin-view').classList.add('hidden');
+        document.getElementById('coach-active-view').classList.remove('hidden');
+        refreshGithubStatusBadge();
+        renderCoachBookedList();
+      } else {
+        document.getElementById('coach-pin-view').classList.remove('hidden');
+        document.getElementById('coach-active-view').classList.add('hidden');
+        document.getElementById('coach-pin-error').classList.add('hidden');
+        document.getElementById('coach-pin-input').value = '';
+        setTimeout(() => document.getElementById('coach-pin-input').focus(), 50);
+      }
+    }
+
+    function closeCoachModal() {
+      document.getElementById('coach-modal').classList.add('hidden');
+    }
+
+    function verifyCoachPin() {
+      const val = document.getElementById('coach-pin-input').value.trim();
+      if (val === COACH_PIN) {
+        isCoachMode = true;
+        document.getElementById('coach-pin-view').classList.add('hidden');
+        document.getElementById('coach-active-view').classList.remove('hidden');
+        updateCoachBanner();
+        refreshGithubStatusBadge();
+        renderCoachBookedList();
+        renderSlots();
+      } else {
+        document.getElementById('coach-pin-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutCoach() {
+      isCoachMode = false;
+      updateCoachBanner();
+      closeCoachModal();
+      renderSlots();
+    }
+
+    function updateCoachBanner() {
       const statusEl = document.getElementById('sync-status');
-      if (statusEl) statusEl.textContent = I18N[currentLang].syncing;
-      function normalizeDateStr(raw) {
-        if (!raw) return '';
-        const clean = String(raw).replace(/^'+/, '').trim();
-        // YYYY-MM-DD or YYYY/MM/DD
-        const isoMatch = clean.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
-        if (isoMatch) {
-          return `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, '0')}-${String(isoMatch[3]).padStart(2, '0')}`;
+      const triggerEl = document.getElementById('coach-mode-trigger');
+      if (isCoachMode) {
+        if (statusEl) {
+          statusEl.innerHTML = '<button type="button" onclick="toggleCoachAuth()" class="px-2.5 py-1 rounded-full bg-[#D4AF37] text-black font-bold text-[10px] uppercase tracking-wider">⚡ Mode Coach (1 clic)</button>';
         }
-        // DD/MM/YYYY or MM/DD/YYYY (assume DD/MM/YYYY if first > 12, else DD/MM/YYYY or MM/DD/YYYY)
-        const slashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-        if (slashMatch) {
-          const p1 = parseInt(slashMatch[1], 10);
-          const p2 = parseInt(slashMatch[2], 10);
-          const yr = slashMatch[3];
-          if (p1 > 12) {
-            return `${yr}-${String(p2).padStart(2, '0')}-${String(p1).padStart(2, '0')}`;
-          }
-          return `${yr}-${String(p2).padStart(2, '0')}-${String(p1).padStart(2, '0')}`;
-        }
-        return clean;
+        if (triggerEl) triggerEl.textContent = "⚡ Mode Coach Actif (Gérer)";
+      } else {
+        if (statusEl) statusEl.textContent = "";
+        if (triggerEl) triggerEl.textContent = "🔒 Mode Coach";
       }
+    }
 
-      function normalizeSlotStr(raw) {
-        if (!raw) return '';
-        const clean = String(raw).replace(/^'+/, '').trim().replace(/\s*-\s*/, ' - ');
-        const m = clean.match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
-        if (m) {
-          return `${String(m[1]).padStart(2, '0')}:${m[2]} - ${String(m[3]).padStart(2, '0')}:${m[4]}`;
-        }
-        return clean;
+    function toggleSlotBooked(dateStr, slot) {
+      const key = `${dateStr}|${slot}`;
+      const idx = BOOKED_SLOTS.indexOf(key);
+      if (idx >= 0) {
+        BOOKED_SLOTS.splice(idx, 1);
+      } else {
+        BOOKED_SLOTS.push(key);
+        BOOKED_SLOTS.sort();
       }
+      persistBookedSlots();
+      renderSlots();
+      updateSummary();
+    }
 
-      function parseCsvRow(row) {
-        const out = [];
-        let cur = '';
-        let inQuotes = false;
-        for (let i = 0; i < row.length; i++) {
-          const ch = row[i];
-          if (ch === '"') {
-            if (inQuotes && row[i + 1] === '"') {
-              cur += '"';
-              i++;
-            } else {
-              inQuotes = !inQuotes;
-            }
-          } else if (ch === ',' && !inQuotes) {
-            out.push(cur.trim());
-            cur = '';
-          } else {
-            cur += ch;
-          }
-        }
-        out.push(cur.trim());
-        return out;
+    function renderCoachBookedList() {
+      const listEl = document.getElementById('coach-booked-list');
+      const countEl = document.getElementById('booked-count');
+      if (!listEl || !countEl) return;
+      countEl.textContent = BOOKED_SLOTS.length;
+      if (BOOKED_SLOTS.length === 0) {
+        listEl.innerHTML = '<div class="text-neutral-500 italic py-1">Aucun créneau bloqué.</div>';
+        return;
       }
+      listEl.innerHTML = BOOKED_SLOTS.map(item => {
+        const [d, s] = item.split('|');
+        return `
+          <div class="flex items-center justify-between bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-1.5">
+            <span class="text-neutral-200 font-medium">${d} • <span class="text-[#D4AF37]">${s}</span></span>
+            <button type="button" onclick="toggleSlotBooked('${d}', '${s}')" class="text-red-400 hover:text-red-300 font-bold text-[11px] px-1.5">Libérer ✕</button>
+          </div>
+        `;
+      }).join('');
+    }
 
-      function applyParsedCsv(csvText) {
-        if (!csvText || csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) {
-          throw new Error("Non-CSV response");
-        }
-        const rows = csvText.split(/\r?\n/).slice(1);
-        const parsed = [];
-        rows.forEach(line => {
-          if (!line.trim()) return;
-          const cols = parseCsvRow(line);
-          const d = normalizeDateStr(cols[0]);
-          const s = normalizeSlotStr(cols[1]);
-          if (d && s) {
-            parsed.push(`${d}|${s}`);
+    function saveGithubToken() {
+      const tok = document.getElementById('gh-token-input').value.trim();
+      if (!tok) {
+        localStorage.removeItem(STORAGE_KEY_GH_TOKEN);
+      } else {
+        localStorage.setItem(STORAGE_KEY_GH_TOKEN, tok);
+        document.getElementById('gh-token-input').value = '';
+      }
+      refreshGithubStatusBadge();
+      if (tok) syncToGithubIfConfigured();
+    }
+
+    function refreshGithubStatusBadge() {
+      const badge = document.getElementById('gh-sync-badge');
+      if (!badge) return;
+      const tok = localStorage.getItem(STORAGE_KEY_GH_TOKEN);
+      if (tok) {
+        badge.textContent = "Connecté ✓";
+        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-emerald-900/60 text-emerald-300 font-bold";
+      } else {
+        badge.textContent = "Local uniquement";
+        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-400";
+      }
+    }
+
+    function buildUpdatedHtmlSource() {
+      const currentDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(BOOKED_SLOTS, null, 6);
+      return currentDoc.replace(
+        /const DEFAULT_BOOKED_SLOTS = \[[\s\S]*?\];/,
+        `const DEFAULT_BOOKED_SLOTS = ${serialized};`
+      );
+    }
+
+    function downloadUpdatedHtml() {
+      const updatedSource = buildUpdatedHtmlSource();
+      const blob = new Blob([updatedSource], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function syncToGithubIfConfigured() {
+      const tok = localStorage.getItem(STORAGE_KEY_GH_TOKEN);
+      const statusPush = document.getElementById('gh-push-status');
+      if (!tok) return;
+      if (statusPush) statusPush.textContent = "⏳ Publication sur GitHub en cours...";
+      try {
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE_PATH}`;
+        const getRes = await fetch(apiUrl, {
+          headers: {
+            "Authorization": `Bearer ${tok}`,
+            "Accept": "application/vnd.github+json"
           }
         });
-        BOOKED_SLOTS = parsed;
-        if (statusEl) statusEl.textContent = I18N[currentLang].synced;
-        renderSlots();
-        updateSummary();
-      }
-
-      try {
-        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const csvText = await res.text();
-        applyParsedCsv(csvText);
-      } catch (err) {
-        // Fallback via gviz JSONP script tag (bypasses CORS restrictions)
-        const docId = "133T7luc5Vrvs9xc7Gn6L_5yxjgFR2GlS4NhxFvGbkBc";
-        const cbName = "gm26SheetCb_" + Date.now();
-        window[cbName] = function(resp) {
-          try {
-            const table = resp && resp.table;
-            if (!table || !Array.isArray(table.rows)) return;
-            const parsed = [];
-            table.rows.forEach(r => {
-              if (!r || !Array.isArray(r.c)) return;
-              const rawDate = r.c[0] ? (r.c[0].f || r.c[0].v) : '';
-              const rawSlot = r.c[1] ? (r.c[1].f || r.c[1].v) : '';
-              const d = normalizeDateStr(rawDate);
-              const s = normalizeSlotStr(rawSlot);
-              if (d && s) parsed.push(`${d}|${s}`);
-            });
-            if (parsed.length > 0) {
-              BOOKED_SLOTS = parsed;
-              if (statusEl) statusEl.textContent = I18N[currentLang].synced;
-              renderSlots();
-              updateSummary();
-            }
-          } finally {
-            delete window[cbName];
-          }
-        };
-        const sc = document.createElement("script");
-        sc.src = `https://docs.google.com/spreadsheets/d/${docId}/gviz/tq?tqx=responseHandler:${cbName}&t=${Date.now()}`;
-        sc.onerror = () => {
-          delete window[cbName];
-          if (statusEl) statusEl.textContent = "";
-        };
-        document.body.appendChild(sc);
+        if (!getRes.ok) throw new Error("Lecture GitHub impossible (" + getRes.status + ")");
+        const fileData = await getRes.json();
+        const sha = fileData.sha;
+        const decodedHtml = decodeURIComponent(escape(atob(fileData.content.replace(/\n/g, ''))));
+        const serialized = JSON.stringify(BOOKED_SLOTS, null, 6);
+        const newHtml = decodedHtml.replace(
+          /const DEFAULT_BOOKED_SLOTS = \[[\s\S]*?\];/,
+          `const DEFAULT_BOOKED_SLOTS = ${serialized};`
+        );
+        const encodedContent = btoa(unescape(encodeURIComponent(newHtml)));
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${tok}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Mise à jour créneaux Coach GM26",
+            content: encodedContent,
+            sha: sha
+          })
+        });
+        if (!putRes.ok) throw new Error("Écriture GitHub impossible (" + putRes.status + ")");
+        if (statusPush) statusPush.textContent = "✅ Site public mis à jour sur GitHub !";
+      } catch (e) {
+        if (statusPush) statusPush.textContent = "⚠️ Erreur synchro GitHub : " + e.message;
       }
     }
 
@@ -1009,6 +1153,23 @@
         const isBooked = BOOKED_SLOTS.includes(`${dayObj.dateStr}|${slot}`);
         const isSel = !isBooked && slot === selectedSlotStr;
 
+        if (isCoachMode) {
+          if (isBooked) {
+            return `
+              <button type="button" onclick="toggleSlotBooked('${dayObj.dateStr}', '${slot}')" class="py-2.5 px-2 rounded-xl border border-red-800/70 bg-red-950/30 text-red-300 text-xs font-medium cursor-pointer flex flex-col items-center justify-center hover:border-red-500">
+                <span class="line-through">${slot}</span>
+                <span class="text-[10px] uppercase tracking-wider text-red-400 font-bold">${t.bookedLabel} (Tap = Libérer)</span>
+              </button>
+            `;
+          }
+          return `
+            <button type="button" onclick="toggleSlotBooked('${dayObj.dateStr}', '${slot}')" class="py-2.5 px-2 rounded-xl border border-emerald-800/50 bg-neutral-900 text-neutral-200 text-xs font-semibold transition cursor-pointer flex flex-col items-center justify-center hover:border-[#D4AF37]">
+              <span>${slot}</span>
+              <span class="text-[10px] uppercase tracking-wider text-emerald-400/80 font-bold">Libre (Tap = Bloquer)</span>
+            </button>
+          `;
+        }
+
         if (isBooked) {
           return `
             <button type="button" disabled class="py-2.5 px-2 rounded-xl border border-neutral-900 bg-neutral-950/60 text-neutral-600 text-xs font-medium cursor-not-allowed flex flex-col items-center justify-center">
@@ -1094,9 +1255,9 @@
       window.open(url, '_blank');
     }
 
-    // Initialize page and fetch live booked slots from Google Sheet
+    // Initialize page
     setLanguage('es');
-    loadBookedSlotsFromSheet();
+    updateCoachBanner();
   </script>
 </body>
 </html>
