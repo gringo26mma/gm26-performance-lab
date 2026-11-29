@@ -227,10 +227,14 @@
       </div>
 
       <div class="rounded-2xl card-base p-5 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="athlete-name" id="label-name" class="block text-xs font-semibold text-neutral-300 mb-1">Nombre del Atleta *</label>
             <input type="text" id="athlete-name" placeholder="Ej. Carlos / Wayne" class="w-full rounded-xl bg-neutral-900 border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#D4AF37]" />
+          </div>
+          <div>
+            <label for="athlete-phone" id="label-phone" class="block text-xs font-semibold text-neutral-300 mb-1">Tu WhatsApp (para confirmación) *</label>
+            <input type="tel" id="athlete-phone" placeholder="Ej. +52 999 123 4567" class="w-full rounded-xl bg-neutral-900 border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#D4AF37]" />
           </div>
           <div>
             <label for="athlete-level" id="label-level" class="block text-xs font-semibold text-neutral-300 mb-1">Nivel / Experiencia</label>
@@ -355,6 +359,34 @@
           <div id="gh-push-status" class="text-[11px] text-neutral-400"></div>
         </div>
 
+        <!-- Quick Client Response (Confirm / Refuse in 1 tap) -->
+        <div class="rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#D4AF37]">💬 Réponse Rapide Client (WhatsApp)</span>
+            <span class="text-[10px] text-neutral-400">Confirmé / Refusé</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="qr-client-name" placeholder="Prénom client" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
+            <input type="tel" id="qr-client-phone" placeholder="WhatsApp (+52...)" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="qr-slot-info" placeholder="Date & Créneau (ex: Mié 9 Dic 13:00)" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
+            <select id="qr-lang" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" onclick="sendQuickClientReply('confirm')" class="py-2 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer">
+              <span>✅</span> <span>Confirmer (WhatsApp)</span>
+            </button>
+            <button type="button" onclick="sendQuickClientReply('refuse')" class="py-2 px-2.5 rounded-lg bg-red-900/80 hover:bg-red-800 border border-red-700/60 text-red-100 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer">
+              <span>❌</span> <span>Refuser / Complet</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Booked Slots List & Export -->
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs">
@@ -377,8 +409,8 @@
     // DIRECT COACH BOOKING MANAGEMENT (1-Tap Toggle + Optional GitHub Auto-Sync)
     // =========================================================================
     const DEFAULT_BOOKED_SLOTS = [
-      "2026-12-09|13:00 - 13:50"
-];
+      "2026-12-07|06:00 - 06:50"
+    ];
     const COACH_PIN = "2626";
     const STORAGE_KEY_SLOTS = "gm26_booked_slots_v1";
     const STORAGE_KEY_GH_TOKEN = "gm26_gh_token_v1";
@@ -437,6 +469,8 @@
         step4Title: "Tus Datos y Confirmación",
         labelName: "Nombre del Atleta *",
         placeholderName: "Ej. Carlos / Wayne",
+        labelPhone: "Tu WhatsApp (para confirmación) *",
+        placeholderPhone: "Ej. +52 999 123 4567",
         labelLevel: "Nivel / Experiencia",
         labelSessionLang: "Idioma de la Sesión",
         labelNote: "Objetivo o Nota (Opcional)",
@@ -463,9 +497,11 @@
           "<strong>Ubicación exacta:</strong> Se envía por WhatsApp una vez confirmada la reserva en Gran Santa Fe, Mérida."
         ],
         alertName: "Por favor escribe tu nombre antes de solicitar la reserva.",
+        alertPhone: "Por favor ingresa tu número de WhatsApp para recibir confirmación.",
         alertSlot: "Por favor selecciona un horario disponible.",
         waGreeting: "¡Hola Coach! Quiero reservar en GM26 PERFORMANCE LAB:",
         waName: "Nombre",
+        waPhone: "WhatsApp",
         waDisc: "Disciplina",
         waFocus: "Enfoque",
         waFmt: "Formato",
@@ -510,6 +546,8 @@
         step4Title: "Your Details & Confirmation",
         labelName: "Athlete Name *",
         placeholderName: "e.g. Carlos / Wayne",
+        labelPhone: "Your WhatsApp (for confirmation) *",
+        placeholderPhone: "e.g. +52 999 123 4567",
         labelLevel: "Experience Level",
         labelSessionLang: "Coaching Language",
         labelNote: "Goal or Note (Optional)",
@@ -536,9 +574,11 @@
           "<strong>Exact Address:</strong> Shared via WhatsApp once your slot in Gran Santa Fe, Mérida is confirmed."
         ],
         alertName: "Please enter your name before requesting a booking.",
+        alertPhone: "Please enter your WhatsApp number so the coach can confirm your slot.",
         alertSlot: "Please select an available time slot.",
         waGreeting: "Hi Coach! I would like to book at GM26 PERFORMANCE LAB:",
         waName: "Name",
+        waPhone: "WhatsApp",
         waDisc: "Discipline",
         waFocus: "Focus",
         waFmt: "Format",
@@ -583,6 +623,8 @@
         step4Title: "Tes Infos et Confirmation",
         labelName: "Nom de l'Athlète *",
         placeholderName: "Ex. Carlos / Wayne",
+        labelPhone: "Ton WhatsApp (pour confirmation) *",
+        placeholderPhone: "Ex. +52 999 123 4567",
         labelLevel: "Niveau / Expérience",
         labelSessionLang: "Langue du Coaching",
         labelNote: "Objectif ou Note (Optionnel)",
@@ -609,9 +651,11 @@
           "<strong>Adresse exacte :</strong> Envoyée sur WhatsApp dès que ton créneau à Gran Santa Fe, Mérida est validé."
         ],
         alertName: "Merci d'indiquer ton nom avant d'envoyer la demande.",
+        alertPhone: "Merci d'indiquer ton numéro WhatsApp pour recevoir la confirmation.",
         alertSlot: "Merci de sélectionner un créneau disponible.",
         waGreeting: "Salut Coach ! Je souhaite réserver au GM26 PERFORMANCE LAB :",
         waName: "Nom",
+        waPhone: "WhatsApp",
         waDisc: "Discipline",
         waFocus: "Objectif",
         waFmt: "Format",
@@ -974,6 +1018,8 @@
 
       document.getElementById('label-name').textContent = t.labelName;
       document.getElementById('athlete-name').placeholder = t.placeholderName;
+      document.getElementById('label-phone').textContent = t.labelPhone;
+      document.getElementById('athlete-phone').placeholder = t.placeholderPhone;
       document.getElementById('label-level').textContent = t.labelLevel;
       document.getElementById('label-session-lang').textContent = t.labelSessionLang;
       document.getElementById('label-note').textContent = t.labelNote;
@@ -1209,12 +1255,58 @@
       document.getElementById('sum-price-val').textContent = fmt.price;
     }
 
+    function sendQuickClientReply(type) {
+      const clientName = (document.getElementById('qr-client-name').value.trim() || 'Atleta');
+      const rawPhone = document.getElementById('qr-client-phone').value.trim();
+      const slotInfo = document.getElementById('qr-slot-info').value.trim();
+      const lang = document.getElementById('qr-lang').value;
+
+      const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
+      if (!cleanPhone) {
+        alert("Entre le numéro WhatsApp du client (ex: +52 999...)");
+        document.getElementById('qr-client-phone').focus();
+        return;
+      }
+
+      const slotPartEs = slotInfo ? ` para *${slotInfo}*` : '';
+      const slotPartEn = slotInfo ? ` for *${slotInfo}*` : '';
+      const slotPartFr = slotInfo ? ` pour *${slotInfo}*` : '';
+
+      let msg = '';
+      if (type === 'confirm') {
+        if (lang === 'es') {
+          msg = `¡Hola ${clientName}! ✅ Tu sesión en *GM26 PERFORMANCE LAB*${slotPartEs} está *CONFIRMADA*.\n\n📍 *Ubicación:* Gran Santa Fe, Mérida (llega 5 min antes con ropa deportiva, agua y toalla).\n\n¡Nos vemos en el Lab! 💪🔥`;
+        } else if (lang === 'en') {
+          msg = `Hi ${clientName}! ✅ Your session at *GM26 PERFORMANCE LAB*${slotPartEn} is *CONFIRMED*.\n\n📍 *Location:* Gran Santa Fe, Mérida (please arrive 5 mins early with workout gear, water & towel).\n\nSee you at the Lab! 💪🔥`;
+        } else {
+          msg = `Salut ${clientName} ! ✅ Ta séance au *GM26 PERFORMANCE LAB*${slotPartFr} est *CONFIRMÉE*.\n\n📍 *Lieu :* Gran Santa Fe, Mérida (arrive 5 min avant avec tenue de sport, eau et serviette).\n\nÀ très vite au Lab ! 💪🔥`;
+        }
+      } else {
+        if (lang === 'es') {
+          msg = `¡Hola ${clientName}! Gracias por escribir a *GM26 PERFORMANCE LAB*. ❌ El horario solicitado${slotPartEs} ya está ocupado.\n\n¿Te gustaría que revisemos otro horario disponible en el calendario?`;
+        } else if (lang === 'en') {
+          msg = `Hi ${clientName}! Thanks for reaching out to *GM26 PERFORMANCE LAB*. ❌ The requested slot${slotPartEn} is already booked.\n\nWould you like to pick another available slot on the schedule?`;
+        } else {
+          msg = `Salut ${clientName} ! Merci pour ta demande au *GM26 PERFORMANCE LAB*. ❌ Le créneau demandé${slotPartFr} est déjà réservé.\n\nSouhaites-tu choisir un autre créneau disponible sur le planning ?`;
+        }
+      }
+
+      const url = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
     function sendToWhatsApp() {
       const t = I18N[currentLang];
       const nameInput = document.getElementById('athlete-name').value.trim();
+      const phoneInput = document.getElementById('athlete-phone').value.trim();
       if (!nameInput) {
         alert(t.alertName);
         document.getElementById('athlete-name').focus();
+        return;
+      }
+      if (!phoneInput) {
+        alert(t.alertPhone);
+        document.getElementById('athlete-phone').focus();
         return;
       }
       if (!selectedSlotStr) {
@@ -1235,6 +1327,7 @@
         t.waGreeting,
         "",
         `\u{1F464} *${t.waName}:* ${nameInput}`,
+        `\u{1F4F1} *${t.waPhone}:* ${phoneInput}`,
         `\u{1F3C5} *${t.waDisc}:* ${disc.name[currentLang]}`,
         `\u{1F3AF} *${t.waFocus}:* ${focus[currentLang]}`,
         `\u{1F4CB} *${t.waFmt}:* ${fmt.name[currentLang]}`,
