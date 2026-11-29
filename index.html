@@ -663,36 +663,36 @@
         return clean;
       }
 
-      try {
-        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const csvText = await res.text();
+      function parseCsvRow(row) {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < row.length; i++) {
+          const ch = row[i];
+          if (ch === '"') {
+            if (inQuotes && row[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function applyParsedCsv(csvText) {
+        if (!csvText || csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) {
+          throw new Error("Non-CSV response");
+        }
         const rows = csvText.split(/\r?\n/).slice(1);
         const parsed = [];
-        function parseCsvRow(row) {
-          const out = [];
-          let cur = '';
-          let inQuotes = false;
-          for (let i = 0; i < row.length; i++) {
-            const ch = row[i];
-            if (ch === '"') {
-              if (inQuotes && row[i + 1] === '"') {
-                cur += '"';
-                i++;
-              } else {
-                inQuotes = !inQuotes;
-              }
-            } else if (ch === ',' && !inQuotes) {
-              out.push(cur.trim());
-              cur = '';
-            } else {
-              cur += ch;
-            }
-          }
-          out.push(cur.trim());
-          return out;
-        }
-
         rows.forEach(line => {
           if (!line.trim()) return;
           const cols = parseCsvRow(line);
@@ -706,9 +706,47 @@
         if (statusEl) statusEl.textContent = I18N[currentLang].synced;
         renderSlots();
         updateSummary();
+      }
+
+      try {
+        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        applyParsedCsv(csvText);
       } catch (err) {
-        console.warn("Using fallback booked slots:", err);
-        if (statusEl) statusEl.textContent = "";
+        // Fallback via gviz JSONP script tag (bypasses CORS restrictions)
+        const docId = "133T7luc5Vrvs9xc7Gn6L_5yxjgFR2GlS4NhxFvGbkBc";
+        const cbName = "gm26SheetCb_" + Date.now();
+        window[cbName] = function(resp) {
+          try {
+            const table = resp && resp.table;
+            if (!table || !Array.isArray(table.rows)) return;
+            const parsed = [];
+            table.rows.forEach(r => {
+              if (!r || !Array.isArray(r.c)) return;
+              const rawDate = r.c[0] ? (r.c[0].f || r.c[0].v) : '';
+              const rawSlot = r.c[1] ? (r.c[1].f || r.c[1].v) : '';
+              const d = normalizeDateStr(rawDate);
+              const s = normalizeSlotStr(rawSlot);
+              if (d && s) parsed.push(`${d}|${s}`);
+            });
+            if (parsed.length > 0) {
+              BOOKED_SLOTS = parsed;
+              if (statusEl) statusEl.textContent = I18N[currentLang].synced;
+              renderSlots();
+              updateSummary();
+            }
+          } finally {
+            delete window[cbName];
+          }
+        };
+        const sc = document.createElement("script");
+        sc.src = `https://docs.google.com/spreadsheets/d/${docId}/gviz/tq?tqx=responseHandler:${cbName}&t=${Date.now()}`;
+        sc.onerror = () => {
+          delete window[cbName];
+          if (statusEl) statusEl.textContent = "";
+        };
+        document.body.appendChild(sc);
       }
     }
 
