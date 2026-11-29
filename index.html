@@ -324,9 +324,9 @@
 
       <!-- PIN Gate -->
       <div id="coach-pin-view" class="space-y-3">
-        <p class="text-xs text-neutral-300">Entre ton code PIN Coach (par défaut : <strong class="text-[#D4AF37]">2626</strong>) pour activer le verrouillage direct des créneaux sur la grille.</p>
+        <p class="text-xs text-neutral-300">Entre ton code PIN Coach pour activer le verrouillage direct des créneaux sur la grille.</p>
         <div class="flex gap-2">
-          <input type="password" inputmode="numeric" maxlength="6" id="coach-pin-input" placeholder="Code PIN (2626)" class="flex-1 rounded-xl bg-neutral-900 border border-neutral-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+          <input type="password" inputmode="numeric" maxlength="6" id="coach-pin-input" placeholder="Code PIN" class="flex-1 rounded-xl bg-neutral-900 border border-neutral-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
           <button type="button" onclick="verifyCoachPin()" class="gold-btn px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider">Entrer</button>
         </div>
         <p id="coach-pin-error" class="hidden text-xs text-red-400">Code PIN incorrect.</p>
@@ -377,9 +377,8 @@
     // DIRECT COACH BOOKING MANAGEMENT (1-Tap Toggle + Optional GitHub Auto-Sync)
     // =========================================================================
     const DEFAULT_BOOKED_SLOTS = [
-      "2026-12-09|07:00 - 07:50",
-      "2026-12-15|08:00 - 08:50"
-];
+      "2026-12-07|06:00 - 06:50"
+    ];
     const COACH_PIN = "2626";
     const STORAGE_KEY_SLOTS = "gm26_booked_slots_v1";
     const STORAGE_KEY_GH_TOKEN = "gm26_gh_token_v1";
