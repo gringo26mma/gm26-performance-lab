@@ -631,8 +631,40 @@
     async function loadBookedSlotsFromSheet() {
       const statusEl = document.getElementById('sync-status');
       if (statusEl) statusEl.textContent = I18N[currentLang].syncing;
+      function normalizeDateStr(raw) {
+        if (!raw) return '';
+        const clean = String(raw).replace(/^'+/, '').trim();
+        // YYYY-MM-DD or YYYY/MM/DD
+        const isoMatch = clean.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (isoMatch) {
+          return `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, '0')}-${String(isoMatch[3]).padStart(2, '0')}`;
+        }
+        // DD/MM/YYYY or MM/DD/YYYY (assume DD/MM/YYYY if first > 12, else DD/MM/YYYY or MM/DD/YYYY)
+        const slashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (slashMatch) {
+          const p1 = parseInt(slashMatch[1], 10);
+          const p2 = parseInt(slashMatch[2], 10);
+          const yr = slashMatch[3];
+          if (p1 > 12) {
+            return `${yr}-${String(p2).padStart(2, '0')}-${String(p1).padStart(2, '0')}`;
+          }
+          return `${yr}-${String(p2).padStart(2, '0')}-${String(p1).padStart(2, '0')}`;
+        }
+        return clean;
+      }
+
+      function normalizeSlotStr(raw) {
+        if (!raw) return '';
+        const clean = String(raw).replace(/^'+/, '').trim().replace(/\s*-\s*/, ' - ');
+        const m = clean.match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
+        if (m) {
+          return `${String(m[1]).padStart(2, '0')}:${m[2]} - ${String(m[3]).padStart(2, '0')}:${m[4]}`;
+        }
+        return clean;
+      }
+
       try {
-        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const csvText = await res.text();
         const rows = csvText.split(/\r?\n/).slice(1);
@@ -664,8 +696,10 @@
         rows.forEach(line => {
           if (!line.trim()) return;
           const cols = parseCsvRow(line);
-          if (cols.length >= 2 && cols[0] && cols[1]) {
-            parsed.push(`${cols[0]}|${cols[1]}`);
+          const d = normalizeDateStr(cols[0]);
+          const s = normalizeSlotStr(cols[1]);
+          if (d && s) {
+            parsed.push(`${d}|${s}`);
           }
         });
         BOOKED_SLOTS = parsed;
