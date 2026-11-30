@@ -258,8 +258,15 @@
           <span id="selected-date-label" class="font-semibold text-[#D4AF37]"></span>
         </div>
 
-        <!-- Horizontal Date Picker -->
-        <div id="date-strip" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar"></div>
+        <!-- Week navigation -->
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="prev-week-btn" onclick="changeWeek(-1)" aria-label="Semana anterior" class="w-9 h-9 shrink-0 rounded-xl border border-neutral-800 bg-neutral-900 text-[#D4AF37] text-lg font-bold leading-none transition cursor-pointer hover:border-[#D4AF37] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-800">‹</button>
+          <span id="week-label" class="text-sm font-bold text-white text-center"></span>
+          <button type="button" id="next-week-btn" onclick="changeWeek(1)" aria-label="Semana siguiente" class="w-9 h-9 shrink-0 rounded-xl border border-neutral-800 bg-neutral-900 text-[#D4AF37] text-lg font-bold leading-none transition cursor-pointer hover:border-[#D4AF37] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-800">›</button>
+        </div>
+
+        <!-- Compact Week Date Picker (6 days, Mon–Sat) -->
+        <div id="date-strip" class="grid grid-cols-6 gap-1.5 sm:gap-2"></div>
 
         <!-- Time Slots Grid -->
         <div>
@@ -429,7 +436,9 @@
         pkgHeader: "🔥 Paquetes 5 y 6 Semanas (8 y 12 Sesiones) — Ahorra hasta $720 MXN",
         pkgSub: "Sesiones de 50 min",
         step3Title: "Selecciona Fecha y Horario",
-        calHint: "Desliza para elegir día (Lun–Sáb • 50 min/sesión)",
+        calHint: "Elige un día de la semana (Lun–Sáb • 50 min/sesión)",
+        prevWeek: "Semana anterior",
+        nextWeek: "Semana siguiente",
         slotsLabel: "Horarios disponibles:",
         bookedLabel: "Ocupado",
         step4Title: "Tus Datos y Confirmación",
@@ -519,7 +528,9 @@
         pkgHeader: "🔥 5 & 6-Week Packs (8 & 12 Sessions) — Save up to $720 MXN",
         pkgSub: "50-min sessions",
         step3Title: "Select Date & Time Slot",
-        calHint: "Swipe to pick a date (Mon–Sat • 50 min/session)",
+        calHint: "Pick a day this week (Mon–Sat • 50 min/session)",
+        prevWeek: "Previous week",
+        nextWeek: "Next week",
         slotsLabel: "Available time slots:",
         bookedLabel: "Booked",
         step4Title: "Your Details & Confirmation",
@@ -609,7 +620,9 @@
         pkgHeader: "🔥 Packs 5 et 6 Semaines (8 et 12 Séances) — Jusqu’à $720 MXN d’économie",
         pkgSub: "Séances de 50 min",
         step3Title: "Sélectionne la Date et l'Heure",
-        calHint: "Fais défiler pour choisir un jour (Lun–Sam • 50 min/séance)",
+        calHint: "Choisis un jour de la semaine (Lun–Sam • 50 min/séance)",
+        prevWeek: "Semaine précédente",
+        nextWeek: "Semaine suivante",
         slotsLabel: "Créneaux disponibles :",
         bookedLabel: "Complet",
         step4Title: "Tes Infos et Confirmation",
@@ -783,6 +796,15 @@
 
     const CALENDAR_DAYS = generateCalendarDays();
 
+    // Pagination par semaine : 6 jours (lun-sam) par page, en partant du
+    // lundi 7 dec 2026. CALENDAR_DAYS commence un lundi et ne contient pas
+    // de dimanche, donc chaque semaine est un bloc de 6 jours.
+    const CALENDAR_WEEKS = [];
+    for (let i = 0; i < CALENDAR_DAYS.length; i += 6) {
+      CALENDAR_WEEKS.push(CALENDAR_DAYS.slice(i, i + 6));
+    }
+    let currentWeekIndex = 0;
+
     function getSlotsForDow(dow) {
       const slots = [];
       const startHour = dow === 6 ? 7 : 6;
@@ -832,6 +854,10 @@
       document.getElementById('pkg-sub').textContent = t.pkgSub;
       document.getElementById('step3-title').textContent = t.step3Title;
       document.getElementById('cal-hint').textContent = t.calHint;
+      document.getElementById('prev-week-btn').setAttribute('aria-label', t.prevWeek);
+      document.getElementById('prev-week-btn').setAttribute('title', t.prevWeek);
+      document.getElementById('next-week-btn').setAttribute('aria-label', t.nextWeek);
+      document.getElementById('next-week-btn').setAttribute('title', t.nextWeek);
       document.getElementById('slots-label').textContent = t.slotsLabel;
       document.getElementById('step4-title').textContent = t.step4Title;
 
@@ -993,13 +1019,24 @@
       updateSummary();
     }
 
+    function formatWeekLabel(weekDays) {
+      const t = I18N[currentLang];
+      const first = weekDays[0];
+      const last = weekDays[weekDays.length - 1];
+      return `${first.dayNum} ${t.monthsShort[first.monthIdx]} – ${last.dayNum} ${t.monthsShort[last.monthIdx]} ${last.year}`;
+    }
+
     function renderDateStrip() {
       const strip = document.getElementById('date-strip');
       const t = I18N[currentLang];
-      strip.innerHTML = CALENDAR_DAYS.map(d => {
+      const weekDays = CALENDAR_WEEKS[currentWeekIndex] || CALENDAR_WEEKS[0];
+      document.getElementById('week-label').textContent = formatWeekLabel(weekDays);
+      document.getElementById('prev-week-btn').disabled = currentWeekIndex <= 0;
+      document.getElementById('next-week-btn').disabled = currentWeekIndex >= CALENDAR_WEEKS.length - 1;
+      strip.innerHTML = weekDays.map(d => {
         const isSel = d.dateStr === selectedDateStr;
         return `
-          <button type="button" onclick="selectDate('${d.dateStr}')" class="shrink-0 w-16 py-2.5 rounded-xl border text-center transition cursor-pointer ${isSel ? 'border-[#D4AF37] bg-[#D4AF37] text-black font-extrabold' : 'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'}">
+          <button type="button" onclick="selectDate('${d.dateStr}')" class="w-full min-w-0 py-2.5 rounded-xl border text-center transition cursor-pointer ${isSel ? 'border-[#D4AF37] bg-[#D4AF37] text-black font-extrabold' : 'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'}">
             <div class="text-[10px] uppercase tracking-wider ${isSel ? 'text-black/80' : 'text-neutral-400'}">${t.daysShort[d.dow]}</div>
             <div class="text-lg font-bold leading-tight">${d.dayNum}</div>
             <div class="text-[10px] uppercase ${isSel ? 'text-black/80' : 'text-neutral-500'}">${t.monthsShort[d.monthIdx]}</div>
@@ -1008,9 +1045,26 @@
       }).join('');
     }
 
+    function changeWeek(delta) {
+      const next = Math.max(0, Math.min(CALENDAR_WEEKS.length - 1, currentWeekIndex + delta));
+      if (next === currentWeekIndex) return;
+      currentWeekIndex = next;
+      const weekDays = CALENDAR_WEEKS[currentWeekIndex];
+      // La semaine a change : le jour selectionne n'est plus visible.
+      // On prend le premier jour de la nouvelle semaine ; renderSlots()
+      // choisira ensuite le premier creneau libre de ce jour-la.
+      selectedDateStr = weekDays[0].dateStr;
+      selectedSlotStr = '';
+      renderDateStrip();
+      renderSlots();
+      updateSummary();
+    }
+
     function selectDate(dateStr) {
       selectedDateStr = dateStr;
       selectedSlotStr = '';
+      const idx = CALENDAR_WEEKS.findIndex(w => w.some(d => d.dateStr === dateStr));
+      if (idx >= 0) currentWeekIndex = idx;
       renderDateStrip();
       renderSlots();
       updateSummary();
