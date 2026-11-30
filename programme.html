@@ -151,6 +151,33 @@
       <p id="sessions-note" class="text-xs text-neutral-400 leading-relaxed">Te entrenas 3 veces por semana, con al menos un día de descanso entre dos sesiones: por ejemplo lunes, miércoles y viernes.</p>
     </section>
 
+    <!-- Preview / Aperçu -->
+    <section class="rounded-2xl card-base p-5 sm:p-6 space-y-4">
+      <div>
+        <span class="section-kicker" id="preview-kicker">Vista previa</span>
+        <h2 id="preview-title" class="text-xl sm:text-2xl font-bold uppercase text-white mt-1">Mira una sesión real del programa</h2>
+      </div>
+      <p id="preview-intro" class="text-sm text-neutral-300 leading-relaxed">Esto no es un resumen: es la Semana 1, Sesión A, tal como aparece en el PDF. Así sabes exactamente en qué te metes antes de pagar.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+          <thead>
+            <tr class="text-left text-neutral-400 border-b border-neutral-800">
+              <th id="preview-th-ex" class="py-2 pr-2 font-semibold">Ejercicio</th>
+              <th id="preview-th-sets" class="py-2 pr-2 font-semibold">Series x Reps</th>
+              <th id="preview-th-rest" class="py-2 pr-2 font-semibold">Descanso</th>
+              <th id="preview-th-rpe" class="py-2 font-semibold">RPE</th>
+            </tr>
+          </thead>
+          <tbody id="preview-body"></tbody>
+        </table>
+      </div>
+      <p id="preview-note" class="text-xs text-neutral-400 leading-relaxed">Las 18 sesiones del PDF tienen este mismo nivel de detalle: ejercicio, series, repeticiones, descanso y RPE. Sin sorpresas.</p>
+      <div class="pt-3 border-t border-neutral-800/80">
+        <h3 id="preview-pages-title" class="text-sm font-bold text-white">Las 14 páginas, en detalle</h3>
+        <ul id="preview-pages" class="mt-2 space-y-1 text-xs sm:text-sm text-neutral-400"></ul>
+      </div>
+    </section>
+
     <!-- WhatsApp follow-up -->
     <section class="rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-b from-[#D4AF37]/10 to-transparent p-5 sm:p-6 space-y-3">
       <span class="section-kicker" id="follow-kicker">Incluido en los $999 MXN</span>
@@ -210,7 +237,7 @@
         pgBadge1: "📅 6 semanas",
         pgBadge2: "🏋️ 18 sesiones",
         pgBadge3: "⏱ 45–60 min / sesión",
-        pgBadge4: "📄 PDF en francés",
+        pgBadge4: "📄 PDF en ES • EN • FR",
         pgCta: "Quiero el programa — $999 MXN",
         pgCtaNote: "Te envío el enlace de pago por WhatsApp y te mando el PDF al confirmar. Sin suscripción.",
         insideKicker: "Qué incluye",
@@ -239,6 +266,30 @@
         sessBTitle: "B — Tren superior + potencia", sessBDesc: "Empuje, tracción, explosividad. 50–60 min.",
         sessCTitle: "C — Acondicionamiento", sessCDesc: "Cardio, resistencia muscular, mental. 40–50 min.",
         sessionsNote: "Te entrenas 3 veces por semana, con al menos un día de descanso entre dos sesiones: por ejemplo lunes, miércoles y viernes.",
+        previewKicker: "Vista previa",
+        previewTitle: "Mira una sesión real del programa",
+        previewIntro: "Esto no es un resumen: es la Semana 1, Sesión A, tal como aparece en el PDF. Así sabes exactamente en qué te metes antes de pagar.",
+        previewThEx: "Ejercicio", previewThSets: "Series x Reps", previewThRest: "Descanso", previewThRpe: "RPE",
+        previewRows: [
+          ["Sentadilla goblet o sentadilla con barra ligera", "3 x 8", "90 s", "7"],
+          ["Peso muerto rumano (mancuernas o barra)", "3 x 8", "90 s", "7"],
+          ["Zancadas hacia atrás alternas", "2 x 8 / pierna", "60 s", "7"],
+          ["Plancha", "3 x 30 s", "45 s", "—"]
+        ],
+        previewNote: "Las 18 sesiones del PDF tienen este mismo nivel de detalle: ejercicio, series, repeticiones, descanso y RPE. Sin sorpresas.",
+        previewPagesTitle: "Las 14 páginas, en detalle",
+        previewPages: [
+          "p. 1 — Portada y presentación",
+          "p. 2 — Cómo usar el programa, RPE y material",
+          "p. 3 — Tus tests de inicio",
+          "p. 4 — La progresión en 6 semanas",
+          "p. 5–10 — Semanas 1 a 6, sesión por sesión",
+          "p. 11 — Calentamiento y movilidad",
+          "p. 12 — Recuperación y descanso",
+          "p. 13 — Técnica: los 5 movimientos",
+          "p. 14 — Tracker de seguimiento"
+        ],
+
         followKicker: "Incluido en los $999 MXN",
         followTitle: "Yo te sigo cada semana por WhatsApp",
         followDesc: "No te dejo solo con un PDF. Cada semana me mandas tus resultados y yo te ayudo a elegir tus cargas, ajusto lo que hace falta y te empujo a no soltar.",
@@ -251,7 +302,7 @@
         howSteps: [
           ["1", "Me escribes por WhatsApp", "Toca el botón y dime que quieres el programa."],
           ["2", "Te envío mi enlace PayPal", "Me pagas con tarjeta a través de PayPal."],
-          ["3", "Recibes el PDF", "Al confirmar el pago, te envío el programa por WhatsApp o correo."],
+          ["3", "Recibes el PDF", "Al confirmar el pago, te envío el programa por WhatsApp o correo, en el idioma que elijas."],
           ["4", "Empezamos", "Haces tus tests de inicio y arrancamos la semana 1 con tu seguimiento."]
         ],
         priceKicker: "El precio",
@@ -268,8 +319,8 @@
         faq: [
           ["¿Necesito material?", "No mucho. En el gimnasio: barra, mancuernas y barra de dominadas. En casa: 1 o 2 mancuernas o una kettlebell (o un saco), bandas elásticas y una silla estable. Cada ejercicio tiene su alternativa en casa."],
           ["Soy principiante, ¿es para mí?", "Sí. La semana 1 es en RPE 6–7, técnica primero. Si una semana es muy dura, la repites. Si es muy fácil, subes la carga 2,5 a 5 % la semana siguiente. La técnica siempre va antes que la carga."],
-          ["¿En qué idioma está el programa?", "El PDF está en francés por ahora — la versión en español viene después. Si hablas francés o inglés, lo aprovechas al 100 %; si no, escríbeme y lo vemos juntos."],
-          ["¿Cómo recibo el programa?", "Por WhatsApp o por correo, en PDF, justo después de confirmar tu pago. Sin aplicación, sin suscripción."],
+          ["¿En qué idioma está el programa?", "En español, inglés y francés — tú eliges. Cuando me escribas por WhatsApp, dime en qué idioma lo quieres y te mando esa versión."],
+          ["¿Cómo recibo el programa?", "Por WhatsApp o por correo, en PDF, justo después de confirmar tu pago. Me dices en qué idioma lo quieres (español, inglés o francés) y te mando esa versión. Sin aplicación, sin suscripción."],
           ["¿Y si tengo una lesión?", "Este programa es un plan de entrenamiento general, no un consejo médico. Si tienes una lesión o una condición médica, consulta a un profesional de salud antes de empezar, y para ante cualquier dolor agudo."]
         ],
         disclaimer: "Programa de entrenamiento general. No reemplaza un consejo médico. Detén la sesión ante un dolor agudo. Los resultados dependen de tu regularidad, de tu recuperación y de tu punto de partida; ningún resultado específico está garantizado.",
@@ -284,7 +335,7 @@
         pgBadge1: "📅 6 weeks",
         pgBadge2: "🏋️ 18 sessions",
         pgBadge3: "⏱ 45–60 min / session",
-        pgBadge4: "📄 PDF in French",
+        pgBadge4: "📄 PDF in ES • EN • FR",
         pgCta: "I want the program — $999 MXN",
         pgCtaNote: "I'll send you the payment link on WhatsApp and send the PDF once confirmed. No subscription.",
         insideKicker: "What's inside",
@@ -313,6 +364,30 @@
         sessBTitle: "B — Upper body + power", sessBDesc: "Push, pull, explosiveness. 50–60 min.",
         sessCTitle: "C — Conditioning", sessCDesc: "Cardio, muscular endurance, mindset. 40–50 min.",
         sessionsNote: "You train 3 times a week, with at least one rest day between sessions: for example Monday, Wednesday and Friday.",
+        previewKicker: "Preview",
+        previewTitle: "See a real session from the program",
+        previewIntro: "This isn't a summary: it's Week 1, Session A, exactly as it appears in the PDF. So you know exactly what you're getting into before you pay.",
+        previewThEx: "Exercise", previewThSets: "Sets x Reps", previewThRest: "Rest", previewThRpe: "RPE",
+        previewRows: [
+          ["Goblet squat or light barbell squat", "3 x 8", "90 s", "7"],
+          ["Romanian deadlift (dumbbells or barbell)", "3 x 8", "90 s", "7"],
+          ["Alternating reverse lunges", "2 x 8 / leg", "60 s", "7"],
+          ["Plank", "3 x 30 s", "45 s", "—"]
+        ],
+        previewNote: "All 18 sessions in the PDF have this same level of detail: exercise, sets, reps, rest and RPE. No surprises.",
+        previewPagesTitle: "The 14 pages, in detail",
+        previewPages: [
+          "p. 1 — Cover and introduction",
+          "p. 2 — How to use the program, RPE and equipment",
+          "p. 3 — Your start tests",
+          "p. 4 — The 6-week progression",
+          "p. 5–10 — Weeks 1 to 6, session by session",
+          "p. 11 — Warm-up and mobility",
+          "p. 12 — Recovery and rest days",
+          "p. 13 — Technique: the 5 moves",
+          "p. 14 — Session tracker"
+        ],
+
         followKicker: "Included in the $999 MXN",
         followTitle: "I coach you every week on WhatsApp",
         followDesc: "I don't leave you alone with a PDF. Every week you send me your results and I help you pick your loads, adjust what needs adjusting, and keep you going.",
@@ -325,7 +400,7 @@
         howSteps: [
           ["1", "Message me on WhatsApp", "Tap the button and tell me you want the program."],
           ["2", "I send you my PayPal link", "You pay by card through PayPal."],
-          ["3", "You get the PDF", "Once payment is confirmed, I send you the program on WhatsApp or email."],
+          ["3", "You get the PDF", "Once payment is confirmed, I send you the program on WhatsApp or email, in the language you choose."],
           ["4", "We start", "You do your start tests and we kick off week 1 with your follow-up."]
         ],
         priceKicker: "The price",
@@ -342,8 +417,8 @@
         faq: [
           ["Do I need equipment?", "Not much. At the gym: barbell, dumbbells and a pull-up bar. At home: 1 or 2 dumbbells or a kettlebell (or a weighted bag), resistance bands and a sturdy chair. Every exercise has a home alternative."],
           ["I'm a beginner — is it for me?", "Yes. Week 1 is RPE 6–7, technique first. If a week is too hard, repeat it. If it's too easy, add 2.5 to 5% load the next week. Technique always comes before load."],
-          ["What language is the program in?", "The PDF is in French for now — the Spanish version is coming. If you speak French or English, you'll get 100% of it; if not, message me and we'll figure it out together."],
-          ["How do I receive the program?", "On WhatsApp or by email, as a PDF, right after your payment is confirmed. No app, no subscription."],
+          ["What language is the program in?", "Spanish, English and French — your choice. When you message me on WhatsApp, tell me which language you want and I'll send that version."],
+          ["How do I receive the program?", "On WhatsApp or by email, as a PDF, right after your payment is confirmed. Tell me which language you want (Spanish, English or French) and I'll send that version. No app, no subscription."],
           ["What if I have an injury?", "This program is a general training plan, not medical advice. If you have an injury or a medical condition, check with a health professional before starting, and stop if you feel sharp pain."]
         ],
         disclaimer: "General training program. Not a substitute for medical advice. Stop the session if you feel sharp pain. Results depend on your consistency, recovery and starting point; no specific result is guaranteed.",
@@ -358,7 +433,7 @@
         pgBadge1: "📅 6 semaines",
         pgBadge2: "🏋️ 18 séances",
         pgBadge3: "⏱ 45–60 min / séance",
-        pgBadge4: "📄 PDF en français",
+        pgBadge4: "📄 PDF en FR • ES • EN",
         pgCta: "Je veux le programme — 999 MXN",
         pgCtaNote: "Je t’envoie le lien de paiement sur WhatsApp et je t’envoie le PDF une fois confirmé. Sans abonnement.",
         insideKicker: "Ce que contient le programme",
@@ -387,6 +462,30 @@
         sessBTitle: "B — Haut du corps + puissance", sessBDesc: "Poussée, tirage, explosivité. 50–60 min.",
         sessCTitle: "C — Conditionnement", sessCDesc: "Cardio, endurance musculaire, mental. 40–50 min.",
         sessionsNote: "Tu t’entraînes 3 fois par semaine, avec au moins un jour de repos entre deux séances : par exemple lundi, mercredi et vendredi.",
+        previewKicker: "Aperçu",
+        previewTitle: "Voilà une vraie séance du programme",
+        previewIntro: "Ce n'est pas un résumé : c'est la Semaine 1, Séance A, telle qu'elle apparaît dans le PDF. Comme ça, tu sais exactement dans quoi tu t'embarques avant de payer.",
+        previewThEx: "Exercice", previewThSets: "Séries x Reps", previewThRest: "Repos", previewThRpe: "RPE",
+        previewRows: [
+          ["Goblet squat ou squat barre légère", "3 x 8", "90 s", "7"],
+          ["Soulevé de terre roumain (haltères ou barre)", "3 x 8", "90 s", "7"],
+          ["Fentes arrière alternées", "2 x 8 / jambe", "60 s", "7"],
+          ["Planche", "3 x 30 s", "45 s", "—"]
+        ],
+        previewNote: "Les 18 séances du PDF ont ce même niveau de détail : exercice, séries, répétitions, repos et RPE. Sans surprise.",
+        previewPagesTitle: "Les 14 pages, en détail",
+        previewPages: [
+          "p. 1 — Couverture et présentation",
+          "p. 2 — Comment utiliser le programme, RPE et matériel",
+          "p. 3 — Tes tests de départ",
+          "p. 4 — La progression en 6 semaines",
+          "p. 5–10 — Semaines 1 à 6, séance par séance",
+          "p. 11 — Échauffement et mobilité",
+          "p. 12 — Récupération et jours de repos",
+          "p. 13 — Technique : les 5 mouvements",
+          "p. 14 — Tracker de suivi"
+        ],
+
         followKicker: "Inclus dans les 999 MXN",
         followTitle: "Je te suis chaque semaine sur WhatsApp",
         followDesc: "Je ne te laisse pas seul avec un PDF. Chaque semaine, tu m’envoies tes résultats et je t’aide à choisir tes charges, j’ajuste ce qu’il faut et je te pousse à ne pas lâcher.",
@@ -399,7 +498,7 @@
         howSteps: [
           ["1", "Tu m’écris sur WhatsApp", "Tu touches le bouton et tu me dis que tu veux le programme."],
           ["2", "Je t’envoie mon lien PayPal", "Tu paies par carte via PayPal."],
-          ["3", "Tu reçois le PDF", "Une fois le paiement confirmé, je t’envoie le programme sur WhatsApp ou par e-mail."],
+          ["3", "Tu reçois le PDF", "Une fois le paiement confirmé, je t’envoie le programme sur WhatsApp ou par e-mail, dans la langue que tu choisis."],
           ["4", "On démarre", "Tu fais tes tests de départ et on lance la semaine 1 avec ton suivi."]
         ],
         priceKicker: "Le prix",
@@ -416,8 +515,8 @@
         faq: [
           ["Faut-il du matériel ?", "Pas beaucoup. À la salle : barre, haltères et barre de traction. À la maison : 1 ou 2 haltères ou une kettlebell (ou un sac lesté), des bandes élastiques et une chaise stable. Chaque exercice a son alternative maison."],
           ["Je débute, c’est pour moi ?", "Oui. La semaine 1 est en RPE 6–7, la technique d’abord. Si une semaine est trop dure, tu la répètes. Si elle est trop facile, tu augmentes la charge de 2,5 à 5 % la semaine suivante. La technique passe toujours avant la charge."],
-          ["Le programme est en quelle langue ?", "Le PDF est en français pour l’instant — la version espagnole arrive après. Si tu parles français ou anglais, tu en profites à 100 % ; sinon, écris-moi et on voit ça ensemble."],
-          ["Comment je reçois le programme ?", "Sur WhatsApp ou par e-mail, en PDF, juste après la confirmation de ton paiement. Sans application, sans abonnement."],
+          ["Le programme est en quelle langue ?", "En français, espagnol et anglais — c’est toi qui choisis. Quand tu m’écris sur WhatsApp, dis-moi dans quelle langue tu le veux et je t’envoie cette version."],
+          ["Comment je reçois le programme ?", "Sur WhatsApp ou par e-mail, en PDF, juste après la confirmation de ton paiement. Dis-moi dans quelle langue tu le veux (français, espagnol ou anglais) et je t’envoie cette version. Sans application, sans abonnement."],
           ["Et si j’ai une blessure ?", "Ce programme est un plan d’entraînement général, pas un avis médical. Si tu as une blessure ou une condition médicale, consulte un professionnel de santé avant de commencer, et arrête en cas de douleur aiguë."]
         ],
         disclaimer: "Programme d’entraînement général. Il ne remplace pas un avis médical. Arrête la séance en cas de douleur aiguë. Les résultats dépendent de ta régularité, de ta récupération et de ton point de départ ; aucun résultat spécifique n’est garanti.",
@@ -465,6 +564,15 @@
       set('sess-c-title', t.sessCTitle);
       set('sess-c-desc', t.sessCDesc);
       set('sessions-note', t.sessionsNote);
+      set('preview-kicker', t.previewKicker);
+      set('preview-title', t.previewTitle);
+      set('preview-intro', t.previewIntro);
+      set('preview-th-ex', t.previewThEx);
+      set('preview-th-sets', t.previewThSets);
+      set('preview-th-rest', t.previewThRest);
+      set('preview-th-rpe', t.previewThRpe);
+      set('preview-note', t.previewNote);
+      set('preview-pages-title', t.previewPagesTitle);
       set('follow-kicker', t.followKicker);
       set('follow-title', t.followTitle);
       set('follow-desc', t.followDesc);
@@ -482,6 +590,12 @@
       ).join('');
       document.getElementById('weeks-body').innerHTML = t.weeks.map(w =>
         `<tr class="border-b border-neutral-800/60"><td class="py-2.5 pr-2 font-bold text-[#D4AF37]">${w[0]}</td><td class="py-2.5 pr-2 font-semibold text-white">${w[1]}</td><td class="py-2.5 pr-2 text-neutral-300 whitespace-nowrap">${w[2]}</td><td class="py-2.5 text-neutral-400">${w[3]}</td></tr>`
+      ).join('');
+      document.getElementById('preview-body').innerHTML = t.previewRows.map(r =>
+        `<tr class="border-b border-neutral-800/60"><td class="py-2.5 pr-2 font-semibold text-white">${r[0]}</td><td class="py-2.5 pr-2 text-neutral-300 whitespace-nowrap">${r[1]}</td><td class="py-2.5 pr-2 text-neutral-300 whitespace-nowrap">${r[2]}</td><td class="py-2.5 text-neutral-300">${r[3]}</td></tr>`
+      ).join('');
+      document.getElementById('preview-pages').innerHTML = t.previewPages.map(p =>
+        `<li class="flex items-start gap-2"><span class="text-[#D4AF37] mt-0.5">•</span><span>${p}</span></li>`
       ).join('');
       document.getElementById('follow-list').innerHTML = t.followBullets.map(b =>
         `<li class="flex items-start gap-2"><span class="text-[#D4AF37] mt-0.5">•</span><span>${b}</span></li>`
