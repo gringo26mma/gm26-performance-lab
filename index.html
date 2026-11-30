@@ -208,6 +208,14 @@
       </div>
     </section>
 
+    <!-- Online Program -->
+    <section class="rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-b from-[#D4AF37]/10 to-transparent p-5 sm:p-6 space-y-3">
+      <span class="section-kicker" id="prog-kicker">Programa en línea</span>
+      <h2 id="prog-title" class="text-xl sm:text-2xl font-bold uppercase text-white">Preparación Física 6 Semanas</h2>
+      <p id="prog-desc" class="text-sm text-neutral-300 leading-relaxed">Mi programa de 6 semanas, 3 sesiones por semana — en el gimnasio o en casa — con mi seguimiento semanal por WhatsApp. <strong class="text-white">$999 MXN</strong>, sin suscripción.</p>
+      <a href="programme.html" class="gold-btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm uppercase tracking-wider shrink-0"><span id="prog-cta">Ver el programa →</span></a>
+    </section>
+
     <!-- STEP 1: Discipline & Sub-Focus -->
     <section id="booking-start" class="space-y-4 scroll-mt-20">
       <div class="flex items-center gap-2.5">
@@ -468,6 +476,10 @@
         sumPriceLbl: "Tarifa total:",
         whatsappBtn: "Solicitar Reserva por WhatsApp",
         whatsappNote: "Se abrirá WhatsApp (+52 999 691 1437) con tu resumen listo. Te confirmo tu horario y el pago se realiza al confirmar.",
+        progKicker: "Programa en línea",
+        progTitle: "Preparación Física 6 Semanas",
+        progDesc: "Mi programa de 6 semanas, 3 sesiones por semana — en el gimnasio o en casa — con mi seguimiento semanal por WhatsApp. <strong class=\"text-white\">$999 MXN</strong>, sin suscripción.",
+        progCta: "Ver el programa →",
         rulesTitle: "Reglas del Laboratorio & Políticas",
         rules: [
           "<strong>Duración exacta:</strong> Cada sesión dura 50 minutos efectivos con 10 minutos de transición entre atletas.",
@@ -568,6 +580,10 @@
         sumPriceLbl: "Total rate:",
         whatsappBtn: "Request Booking via WhatsApp",
         whatsappNote: "WhatsApp (+52 999 691 1437) will open with your pre-filled summary. I'll confirm your slot, and payment is arranged upon confirmation.",
+        progKicker: "Online program",
+        progTitle: "6-Week Strength & Conditioning",
+        progDesc: "My 6-week program, 3 sessions a week — at the gym or at home — with my weekly WhatsApp follow-up. <strong class=\"text-white\">$999 MXN</strong>, no subscription.",
+        progCta: "See the program →",
         rulesTitle: "Lab Rules & Policies",
         rules: [
           "<strong>Exact Duration:</strong> Every session runs 50 active minutes with a 10-minute transition window.",
@@ -668,6 +684,10 @@
         sumPriceLbl: "Tarif total :",
         whatsappBtn: "Demander la Réservation sur WhatsApp",
         whatsappNote: "WhatsApp (+52 999 691 1437) s'ouvrira avec ton récapitulatif prêt. Je te confirme ton créneau et le règlement se fait à la confirmation.",
+        progKicker: "Programme en ligne",
+        progTitle: "Préparation Physique 6 Semaines",
+        progDesc: "Mon programme de 6 semaines, 3 séances par semaine — à la salle ou à la maison — avec mon suivi hebdomadaire sur WhatsApp. <strong class=\"text-white\">999 MXN</strong>, sans abonnement.",
+        progCta: "Voir le programme →",
         rulesTitle: "Règles du Lab & Politiques",
         rules: [
           "<strong>Durée exacte :</strong> Chaque séance dure 50 minutes effectives avec 10 minutes de battement entre deux créneaux.",
@@ -931,6 +951,10 @@
       document.getElementById('insta-title').textContent = t.instaTitle;
       document.getElementById('insta-desc').textContent = t.instaDesc;
       document.getElementById('insta-cta').textContent = t.instaCta;
+      document.getElementById('prog-kicker').textContent = t.progKicker;
+      document.getElementById('prog-title').textContent = t.progTitle;
+      document.getElementById('prog-desc').innerHTML = t.progDesc;
+      document.getElementById('prog-cta').textContent = t.progCta;
 
       const rulesUl = document.getElementById('rules-list');
       rulesUl.innerHTML = t.rules.map(r => `<li class="flex items-start gap-2"><span class="text-[#D4AF37] mt-0.5">•</span><span>${r}</span></li>`).join('');
