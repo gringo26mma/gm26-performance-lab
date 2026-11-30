@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GM26 — Espace Coach (Grivel uniquement)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #0A0A0A; color: #F5F5F5; font-family: 'Inter', sans-serif; }
+    h1, h2, .font-display { font-family: 'Oswald', sans-serif; }
+    .gold-btn { background: linear-gradient(135deg, #D4AF37 0%, #B8901E 100%); color: #0A0A0A; font-weight: 800; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <main class="max-w-3xl mx-auto px-4 pt-6 space-y-6">
+    <header class="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
+      <span class="text-[11px] uppercase tracking-widest text-[#D4AF37] font-bold">GM26 · Espace Coach</span>
+      <h1 class="text-2xl font-bold uppercase mt-1">Gestion des créneaux</h1>
+      <p class="text-sm text-neutral-300 mt-2 leading-relaxed">
+        Cette page n'est <strong class="text-white">pas liée depuis le site public</strong> : garde son adresse en favori.
+        Elle ne contient <strong class="text-white">aucun code secret</strong> : quelqu'un qui tomberait dessus
+        verrait les créneaux bloqués, mais ne pourrait rien changer sur le site sans accès à ton dépôt GitHub.
+        C'est l'accès GitHub qui protège le site, pas un mot de passe caché dans le code.
+      </p>
+    </header>
+
+    <section class="rounded-2xl border border-neutral-800 bg-[#141414] p-5 space-y-3">
+      <h2 class="text-lg font-bold uppercase">1 · Bloquer / libérer un créneau</h2>
+      <p class="text-xs text-neutral-400">Touche un créneau pour le passer en <strong class="text-red-300">Bloqué</strong> ou <strong class="text-emerald-300">Libre</strong>. Ensuite, télécharge le fichier et mets-le à jour sur GitHub (étape 2).</p>
+      <div class="flex items-center justify-between text-xs text-neutral-400">
+        <span>Glisse pour choisir un jour (lun–sam)</span>
+        <span id="selected-date-label" class="font-semibold text-[#D4AF37]"></span>
+      </div>
+      <div id="date-strip" class="flex gap-2 overflow-x-auto pb-2"></div>
+      <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      <div class="text-xs text-neutral-300">Créneaux bloqués (<span id="booked-count">0</span>) : <span id="booked-list" class="text-neutral-400"></span></div>
+    </section>
+
+    <section class="rounded-2xl border border-[#D4AF37]/40 bg-[#D4AF37]/5 p-5 space-y-3">
+      <h2 class="text-lg font-bold uppercase">2 · Publier sur le site</h2>
+      <ol class="text-sm text-neutral-300 space-y-1.5 list-decimal list-inside">
+        <li>Touche <strong class="text-white">« Télécharger blocked-slots.json »</strong> ci-dessous.</li>
+        <li>Sur GitHub, ouvre le dépôt <strong class="text-white">gm26-performance-lab</strong> → fichier <strong class="text-white">blocked-slots.json</strong> → ✏️ Edit → colle le contenu du fichier téléchargé → <strong class="text-white">Commit changes</strong>.</li>
+        <li>Le site public se met à jour tout seul en quelques minutes. Vérifie sur le site que le créneau est bien bloqué.</li>
+      </ol>
+      <button type="button" onclick="downloadJson()" class="gold-btn px-5 py-3 rounded-xl text-sm uppercase tracking-wider">⬇ Télécharger blocked-slots.json</button>
+      <p id="dl-status" class="text-xs text-neutral-400"></p>
+    </section>
+
+    <section class="rounded-2xl border border-neutral-800 bg-[#141414] p-5 space-y-3">
+      <h2 class="text-lg font-bold uppercase">3 · Réponse rapide client (WhatsApp)</h2>
+      <div class="grid grid-cols-2 gap-2">
+        <input type="text" id="qr-client-name" placeholder="Prénom client" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-2 text-sm text-white" />
+        <input type="tel" id="qr-client-phone" placeholder="WhatsApp (+52...)" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-2 text-sm text-white" />
+        <input type="text" id="qr-slot-info" placeholder="Date &amp; créneau (ex : mer. 9 déc. 13:00)" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-2 text-sm text-white" />
+        <select id="qr-lang" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-2 text-sm text-white">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="sendQuickClientReply('confirm')" class="py-2.5 rounded-lg bg-emerald-600 text-white font-bold text-xs">✅ Confirmer (WhatsApp)</button>
+        <button type="button" onclick="sendQuickClientReply('refuse')" class="py-2.5 rounded-lg bg-red-900/80 border border-red-700/60 text-red-100 font-bold text-xs">❌ Refuser / Complet</button>
+      </div>
+    </section>
+
+    <p class="text-center text-xs text-neutral-500">GM26 Performance Lab · Gran Santa Fe, Mérida · WhatsApp +52 999 691 1437</p>
+  </main>
+
+  <script>
+    const DEFAULT_BOOKED = ["2026-12-07|06:00 - 06:50"];
+    let BOOKED = [...DEFAULT_BOOKED];
+    let selectedDateStr = '2026-12-07';
+    const daysShort = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+    const monthsShort = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+
+    function generateCalendarDays() {
+      const start = new Date(2026, 11, 7);
+      const end = new Date(2027, 2, 7);
+      const days = [];
+      let cur = new Date(start);
+      while (cur <= end) {
+        const dow = cur.getDay();
+        if (dow !== 0) {
+          days.push({ dateStr: `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`, dayNum: cur.getDate(), dow, monthIdx: cur.getMonth(), year: cur.getFullYear() });
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return days;
+    }
+    const CALENDAR_DAYS = generateCalendarDays();
+
+    function getSlotsForDow(dow) {
+      const slots = [];
+      const startHour = dow === 6 ? 7 : 6;
+      const endHour = dow === 6 ? 12 : 19;
+      for (let h = startHour; h <= endHour; h++) {
+        const hh = String(h).padStart(2, '0');
+        slots.push(`${hh}:00 - ${hh}:50`);
+      }
+      return slots;
+    }
+
+    async function loadBooked() {
+      try {
+        const res = await fetch('blocked-slots.json', { cache: 'no-store' });
+        if (res.ok) { const data = await res.json(); if (Array.isArray(data)) BOOKED = data; }
+      } catch (e) {}
+      renderAll();
+    }
+
+    function renderAll() { renderDateStrip(); renderSlots(); renderBooked(); }
+
+    function renderDateStrip() {
+      document.getElementById('date-strip').innerHTML = CALENDAR_DAYS.map(d => {
+        const isSel = d.dateStr === selectedDateStr;
+        return `<button type="button" onclick="selectDate('${d.dateStr}')" class="shrink-0 w-16 py-2.5 rounded-xl border text-center ${isSel ? 'border-[#D4AF37] bg-[#D4AF37] text-black font-extrabold' : 'border-neutral-800 bg-neutral-900 text-neutral-300'}">
+          <div class="text-[10px] uppercase">${daysShort[d.dow]}</div>
+          <div class="text-lg font-bold leading-tight">${d.dayNum}</div>
+          <div class="text-[10px] uppercase">${monthsShort[d.monthIdx]}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function selectDate(dateStr) { selectedDateStr = dateStr; renderAll(); }
+
+    function renderSlots() {
+      const dayObj = CALENDAR_DAYS.find(d => d.dateStr === selectedDateStr) || CALENDAR_DAYS[0];
+      document.getElementById('selected-date-label').textContent = `${daysShort[dayObj.dow]} ${dayObj.dayNum} ${monthsShort[dayObj.monthIdx]} ${dayObj.year}`;
+      document.getElementById('slots-grid').innerHTML = getSlotsForDow(dayObj.dow).map(slot => {
+        const isBooked = BOOKED.includes(`${dayObj.dateStr}|${slot}`);
+        return isBooked
+          ? `<button type="button" onclick="toggleSlot('${dayObj.dateStr}', '${slot}')" class="py-2.5 px-2 rounded-xl border border-red-800/70 bg-red-950/30 text-red-300 text-xs font-medium"><span class="line-through">${slot}</span><br><span class="text-[10px] uppercase font-bold">Bloqué — toucher = libérer</span></button>`
+          : `<button type="button" onclick="toggleSlot('${dayObj.dateStr}', '${slot}')" class="py-2.5 px-2 rounded-xl border border-emerald-800/50 bg-neutral-900 text-neutral-200 text-xs font-semibold"><span>${slot}</span><br><span class="text-[10px] uppercase font-bold text-emerald-400/80">Libre — toucher = bloquer</span></button>`;
+      }).join('');
+    }
+
+    function toggleSlot(dateStr, slot) {
+      const key = `${dateStr}|${slot}`;
+      const idx = BOOKED.indexOf(key);
+      if (idx >= 0) BOOKED.splice(idx, 1); else { BOOKED.push(key); BOOKED.sort(); }
+      renderAll();
+    }
+
+    function renderBooked() {
+      document.getElementById('booked-count').textContent = BOOKED.length;
+      document.getElementById('booked-list').textContent = BOOKED.length ? BOOKED.join(' · ') : 'aucun';
+    }
+
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(BOOKED, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "blocked-slots.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      document.getElementById('dl-status').textContent = "Fichier téléchargé. Pense à le mettre à jour sur GitHub (étape 2) pour que le site public change.";
+    }
+
+    function sendQuickClientReply(type) {
+      const clientName = (document.getElementById('qr-client-name').value.trim() || 'Atleta');
+      const rawPhone = document.getElementById('qr-client-phone').value.trim();
+      const slotInfo = document.getElementById('qr-slot-info').value.trim();
+      const lang = document.getElementById('qr-lang').value;
+      const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
+      if (!cleanPhone) { alert("Entre le numéro WhatsApp du client (ex: +52 999...)"); document.getElementById('qr-client-phone').focus(); return; }
+      let msg = '';
+      if (type === 'confirm') {
+        if (lang === 'es') msg = `¡Hola ${clientName}! ✅ Tu sesión en *GM26 PERFORMANCE LAB*${slotInfo ? ` para *${slotInfo}*` : ''} está *CONFIRMADA*.\n\n📍 *Ubicación:* Gran Santa Fe, Mérida (llega 5 min antes con ropa deportiva, agua y toalla).\n\n¡Nos vemos en el Lab! 💪🔥`;
+        else if (lang === 'en') msg = `Hi ${clientName}! ✅ Your session at *GM26 PERFORMANCE LAB*${slotInfo ? ` for *${slotInfo}*` : ''} is *CONFIRMED*.\n\n📍 *Location:* Gran Santa Fe, Mérida (please arrive 5 mins early with workout gear, water & towel).\n\nSee you at the Lab! 💪🔥`;
+        else msg = `Salut ${clientName} ! ✅ Ta séance au *GM26 PERFORMANCE LAB*${slotInfo ? ` pour *${slotInfo}*` : ''} est *CONFIRMÉE*.\n\n📍 *Lieu :* Gran Santa Fe, Mérida (arrive 5 min avant avec tenue de sport, eau et serviette).\n\nÀ très vite au Lab ! 💪🔥`;
+      } else {
+        if (lang === 'es') msg = `¡Hola ${clientName}! Gracias por escribir a *GM26 PERFORMANCE LAB*. ❌ El horario solicitado${slotInfo ? ` para *${slotInfo}*` : ''} ya está ocupado.\n\n¿Te gustaría que revisemos otro horario disponible en el calendario?`;
+        else if (lang === 'en') msg = `Hi ${clientName}! Thanks for reaching out to *GM26 PERFORMANCE LAB*. ❌ The requested slot${slotInfo ? ` for *${slotInfo}*` : ''} is already booked.\n\nWould you like to pick another available slot on the schedule?`;
+        else msg = `Salut ${clientName} ! Merci pour ta demande au *GM26 PERFORMANCE LAB*. ❌ Le créneau demandé${slotInfo ? ` pour *${slotInfo}*` : ''} est déjà réservé.\n\nSouhaites-tu choisir un autre créneau disponible sur le planning ?`;
+      }
+      window.open(`https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    loadBooked();
+  </script>
+</body>
+</html>

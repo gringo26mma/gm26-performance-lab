@@ -57,6 +57,11 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .section-kicker { color: #D4AF37; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+    .how-card { background: #141414; border: 1px solid #262626; border-radius: 1rem; padding: 1rem; }
+    .how-num { width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: #D4AF37; color: #000; font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; }
+    .stat-num { font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700; color: #F3E5AB; line-height: 1; }
+    .stat-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #a3a3a3; margin-top: 0.25rem; }
   </style>
 </head>
 <body class="min-h-screen pb-16 selection:bg-yellow-500 selection:text-black">
@@ -109,6 +114,13 @@
       <a href="#booking-start" id="hero-cta" class="gold-btn inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm uppercase tracking-wider shadow-lg">
         Reservar Sesión Ahora ↓
       </a>
+
+      <div class="grid grid-cols-4 gap-2 mt-7 pt-5 border-t border-neutral-800/80 text-center">
+        <div><div class="stat-num">4-1</div><div class="stat-lbl">MMA semi-pro</div></div>
+        <div><div class="stat-num">#26</div><div class="stat-lbl">RB · Capitaine</div></div>
+        <div><div class="stat-num">15 ans</div><div class="stat-lbl">UK · France</div></div>
+        <div><div class="stat-num">1–4</div><div class="stat-lbl">pers. / séance</div></div>
+      </div>
     </section>
 
     <!-- Coach Credentials -->
@@ -159,6 +171,43 @@
       </div>
     </section>
 
+    <!-- How it works -->
+    <section class="rounded-2xl card-base p-5 sm:p-6 space-y-4">
+      <div>
+        <span class="section-kicker">Simple · Rapide · Sans abonnement</span>
+        <h2 id="how-title" class="text-xl sm:text-2xl font-bold uppercase text-white mt-1">¿Cómo funciona?</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="how-card">
+          <span class="how-num">1</span>
+          <h3 id="how-1-title" class="text-sm font-bold text-white mt-2">Reserva en 4 pasos</h3>
+          <p id="how-1-desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Elige disciplina, formato, fecha y horario — y envíalo por WhatsApp en 1 minuto.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">2</span>
+          <h3 id="how-2-title" class="text-sm font-bold text-white mt-2">Sesión de 50 minutos</h3>
+          <p id="how-2-desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">50 minutos efectivos, con 10 minutos de preparación entre sesiones para que cada atleta empiece a tiempo.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">3</span>
+          <h3 id="how-3-title" class="text-sm font-bold text-white mt-2">Confirmación por WhatsApp</h3>
+          <p id="how-3-desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Grivel confirma tu horario por WhatsApp. El pago se realiza al confirmar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-b from-[#D4AF37]/10 to-transparent p-5 sm:p-6 space-y-3">
+      <span class="section-kicker">Le + GM26 · The GM26 difference</span>
+      <h2 id="lang-title" class="text-xl sm:text-2xl font-bold uppercase text-white">Entrena en inglés o francés — y practica el idioma</h2>
+      <p id="lang-desc" class="text-sm text-neutral-300 leading-relaxed">Las sesiones se dan 100% en inglés o en francés, con español de apoyo si hace falta. Haces deporte con un coach internacional y, de paso, practicas el idioma. Ideal para expats, familias y mexicanos que quieren mejorar su inglés o su francés.</p>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-white">🇬🇧 English — 100%</span>
+        <span class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-white">🇫🇷 Français — 100%</span>
+        <span class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-neutral-300">🇪🇸 Español — apoyo / soutien</span>
+      </div>
+    </section>
+
     <!-- STEP 1: Discipline & Sub-Focus -->
     <section id="booking-start" class="space-y-4 scroll-mt-20">
       <div class="flex items-center gap-2.5">
@@ -185,11 +234,12 @@
       <!-- Packages Highlight -->
       <div class="rounded-xl bg-neutral-900/80 border border-neutral-800 p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span id="pkg-header" class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">🔥 Paquetes Mensuales (Ahorra hasta $300 MXN)</span>
+          <span id="pkg-header" class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">🔥 Paquetes 5 y 6 Semanas (8 y 12 Sesiones) — Ahorra hasta $720 MXN</span>
           <span id="pkg-sub" class="text-[11px] text-neutral-400">Sesiones de 50 min</span>
         </div>
         <div id="packages-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
+      <p id="pricing-note" class="text-xs text-neutral-400 leading-relaxed">Dúo y grupo: precio total a compartir entre los atletas, no por persona. Sesión de evaluación: $150 MXN, una sola vez.</p>
     </section>
 
     <!-- STEP 3: Calendar & Time Slot -->
@@ -204,12 +254,19 @@
 
       <div class="rounded-2xl card-base p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between text-xs text-neutral-400">
-          <span id="cal-hint">Desliza para elegir día (Lun–Sáb • 50 min/sesión)</span>
+          <span id="cal-hint">Elige un día de la semana (Lun–Sáb • 50 min/sesión)</span>
           <span id="selected-date-label" class="font-semibold text-[#D4AF37]"></span>
         </div>
 
-        <!-- Horizontal Date Picker -->
-        <div id="date-strip" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar"></div>
+        <!-- Week navigation -->
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="prev-week-btn" onclick="changeWeek(-1)" aria-label="Semana anterior" class="w-9 h-9 shrink-0 rounded-xl border border-neutral-800 bg-neutral-900 text-[#D4AF37] text-lg font-bold leading-none transition cursor-pointer hover:border-[#D4AF37] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-800">‹</button>
+          <span id="week-label" class="text-sm font-bold text-white text-center"></span>
+          <button type="button" id="next-week-btn" onclick="changeWeek(1)" aria-label="Semana siguiente" class="w-9 h-9 shrink-0 rounded-xl border border-neutral-800 bg-neutral-900 text-[#D4AF37] text-lg font-bold leading-none transition cursor-pointer hover:border-[#D4AF37] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-800">›</button>
+        </div>
+
+        <!-- Compact Week Date Picker (6 days, Mon–Sat) -->
+        <div id="date-strip" class="grid grid-cols-6 gap-1.5 sm:gap-2"></div>
 
         <!-- Time Slots Grid -->
         <div>
@@ -280,7 +337,7 @@
             <span class="text-white font-semibold text-right" id="sum-dt-val">-</span>
           </div>
           <div class="border-t border-neutral-800 pt-2 flex justify-between items-center">
-            <span class="text-neutral-300 font-semibold" id="sum-price-lbl">Inversión Estimada:</span>
+            <span class="text-neutral-300 font-semibold" id="sum-price-lbl">Tarifa total:</span>
             <span class="text-base font-bold text-[#D4AF37]" id="sum-price-val">$150 MXN</span>
           </div>
         </div>
@@ -303,106 +360,21 @@
       <ul id="rules-list" class="space-y-2 text-xs sm:text-sm text-neutral-300"></ul>
     </section>
 
+    <!-- Instagram -->
+    <section class="rounded-2xl card-base p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 id="insta-title" class="text-lg sm:text-xl font-bold uppercase text-white">Sigue el Lab en Instagram</h2>
+        <p id="insta-desc" class="text-sm text-neutral-400 mt-1">Sesiones, striking, fútbol americano y vida de expat en Mérida.</p>
+      </div>
+      <a href="https://instagram.com/gringo_moutombo" target="_blank" rel="noopener" class="gold-btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm uppercase tracking-wider shrink-0">📸 <span id="insta-cta">Ver @gringo_moutombo</span></a>
+    </section>
+
   </main>
 
   <footer class="max-w-3xl mx-auto px-4 pt-8 text-center text-xs text-neutral-500 space-y-2">
     <p class="font-semibold text-neutral-400">GM26 PERFORMANCE LAB • Gran Santa Fe, Mérida, Yucatán</p>
     <p>WhatsApp: +52 999 691 1437 • Instagram: @gringo_moutombo</p>
-    <div class="pt-2">
-      <button type="button" id="coach-mode-trigger" onclick="toggleCoachAuth()" class="text-[11px] text-neutral-600 hover:text-[#D4AF37] transition px-3 py-1 rounded-full border border-neutral-900 hover:border-neutral-700">
-        🔒 Mode Coach
-      </button>
-    </div>
   </footer>
-
-  <!-- Coach PIN & Control Modal / Drawer -->
-  <div id="coach-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-[#141414] border border-neutral-800 p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
-        <div>
-          <span class="text-[10px] uppercase tracking-widest text-[#D4AF37] font-bold">GM26 Admin</span>
-          <h3 class="text-lg font-bold text-white uppercase">Gestion Directe des Créneaux</h3>
-        </div>
-        <button type="button" onclick="closeCoachModal()" class="text-neutral-400 hover:text-white text-lg px-2">✕</button>
-      </div>
-
-      <!-- PIN Gate -->
-      <div id="coach-pin-view" class="space-y-3">
-        <p class="text-xs text-neutral-300">Entre ton code PIN Coach pour activer le verrouillage direct des créneaux sur la grille.</p>
-        <div class="flex gap-2">
-          <input type="password" inputmode="numeric" maxlength="6" id="coach-pin-input" placeholder="Code PIN" class="flex-1 rounded-xl bg-neutral-900 border border-neutral-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
-          <button type="button" onclick="verifyCoachPin()" class="gold-btn px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider">Entrer</button>
-        </div>
-        <p id="coach-pin-error" class="hidden text-xs text-red-400">Code PIN incorrect.</p>
-      </div>
-
-      <!-- Active Coach Panel -->
-      <div id="coach-active-view" class="hidden space-y-4">
-        <div class="rounded-xl bg-emerald-950/40 border border-emerald-700/40 p-3 text-xs text-emerald-200 space-y-1">
-          <div class="font-bold">✅ Mode Coach Actif</div>
-          <p class="text-[11px] text-emerald-300/90">Appuie directement sur n'importe quel créneau dans l'étape 3 pour le passer en <strong>Ocupado / Libre</strong> en 1 clic.</p>
-        </div>
-
-        <!-- Optional GitHub Auto-Sync -->
-        <div class="rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">⚡ Publication auto en direct (GitHub)</span>
-            <span id="gh-sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-400">Non connecté</span>
-          </div>
-          <p class="text-[11px] text-neutral-400 leading-relaxed">
-            Colle ton token GitHub (<em>Fine-grained token</em> avec accès <strong>Contents: Read & Write</strong> sur <code class="text-neutral-300">gm26-performance-lab</code>) une seule fois : chaque clic sur un créneau mettra à jour le site public pour tous tes clients automatiquement.
-          </p>
-          <div class="flex gap-2">
-            <input type="password" id="gh-token-input" placeholder="github_pat_..." class="flex-1 rounded-lg bg-neutral-950 border border-neutral-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
-            <button type="button" onclick="saveGithubToken()" class="px-3.5 py-2 rounded-lg bg-[#D4AF37] text-black font-bold text-xs">Sauver</button>
-          </div>
-          <div id="gh-push-status" class="text-[11px] text-neutral-400"></div>
-        </div>
-
-        <!-- Quick Client Response (Confirm / Refuse in 1 tap) -->
-        <div class="rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#D4AF37]">💬 Réponse Rapide Client (WhatsApp)</span>
-            <span class="text-[10px] text-neutral-400">Confirmé / Refusé</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="qr-client-name" placeholder="Prénom client" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
-            <input type="tel" id="qr-client-phone" placeholder="WhatsApp (+52...)" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="qr-slot-info" placeholder="Date & Créneau (ex: Mié 9 Dic 13:00)" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
-            <select id="qr-lang" class="rounded-lg bg-neutral-950 border border-neutral-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]">
-              <option value="es">Español</option>
-              <option value="en">English</option>
-              <option value="fr">Français</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-0.5">
-            <button type="button" onclick="sendQuickClientReply('confirm')" class="py-2 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer">
-              <span>✅</span> <span>Confirmer (WhatsApp)</span>
-            </button>
-            <button type="button" onclick="sendQuickClientReply('refuse')" class="py-2 px-2.5 rounded-lg bg-red-900/80 hover:bg-red-800 border border-red-700/60 text-red-100 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer">
-              <span>❌</span> <span>Refuser / Complet</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Booked Slots List & Export -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-neutral-300">Créneaux actuellement bloqués (<span id="booked-count">0</span>) :</span>
-            <button type="button" onclick="downloadUpdatedHtml()" class="text-[11px] text-[#D4AF37] underline hover:text-[#F3E5AB]">Télécharger index.html</button>
-          </div>
-          <div id="coach-booked-list" class="max-h-36 overflow-y-auto space-y-1.5 text-xs"></div>
-        </div>
-
-        <div class="flex items-center justify-between pt-2 border-t border-neutral-800">
-          <button type="button" onclick="logoutCoach()" class="text-xs text-red-400 hover:text-red-300">Quitter le Mode Coach</button>
-          <button type="button" onclick="closeCoachModal()" class="gold-btn px-4 py-2 rounded-lg text-xs uppercase">Fermer & Voir Grille</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script>
     // =========================================================================
@@ -411,23 +383,24 @@
     const DEFAULT_BOOKED_SLOTS = [
       "2026-12-07|06:00 - 06:50"
     ];
-    const COACH_PIN = "2626";
-    const STORAGE_KEY_SLOTS = "gm26_booked_slots_v1";
-    const STORAGE_KEY_GH_TOKEN = "gm26_gh_token_v1";
-    const GH_REPO = "gringo26mma/gm26-performance-lab";
-    const GH_FILE_PATH = "index.html";
+    // Les créneaux bloqués vivent dans blocked-slots.json (modifié sur GitHub).
+    // Aucun code secret dans cette page publique : la sécurité vient de
+    // l'accès au dépôt GitHub, pas d'un mot de passe caché dans le code.
+    const BLOCKED_SLOTS_URL = "blocked-slots.json";
+    let BOOKED_SLOTS = [...DEFAULT_BOOKED_SLOTS];
 
-    let isCoachMode = false;
-    let BOOKED_SLOTS = (() => {
+    async function loadBookedSlots() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY_SLOTS);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) return parsed;
+        const res = await fetch(BLOCKED_SLOTS_URL, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) BOOKED_SLOTS = data;
         }
       } catch (e) {}
-      return [...DEFAULT_BOOKED_SLOTS];
-    })();
+      renderDateStrip();
+      renderSlots();
+      updateSummary();
+    }
 
     const WHATSAPP_NUMBER = "529996911437";
 
@@ -441,7 +414,7 @@
     const I18N = {
       es: {
         heroSubtitle: "Fútbol Americano • Striking • Preparación Física",
-        heroDesc: 'Entrenamiento privado y grupos reducidos en Gran Santa Fe, Mérida. Sesiones intensivas de <strong class="text-white">50 minutos efectivos</strong> enfocadas en resultados reales.',
+        heroDesc: 'Entrenamiento privado y grupos reducidos en Gran Santa Fe, Mérida. Sesiones intensivas de <strong class="text-white">50 minutos efectivos</strong> enfocadas en resultados reales. Coaching en inglés o francés, con español de apoyo — entrena y practica el idioma al mismo tiempo.',
         badgeLoc: "📍 Gran Santa Fe, Mérida",
         badgeDur: "⏱ Sesiones de 50 min",
         badgeCap: "🔒 Estudio Privado (1-4 pers.)",
@@ -449,7 +422,7 @@
         heroCta: "Reservar Sesión Ahora ↓",
         coachTag: "Head Coach & Founder",
         coachTitle: "Sobre el Coach • Coach Grivel (#26)",
-        coachBio: "Atleta competitivo y entrenador internacional con experiencia comprobada en deportes de combate y fútbol americano de alto rendimiento. Entrenamiento directo, técnico y sin distracciones en Gran Santa Fe.",
+        coachBio: "Coach francés, 15 años en Inglaterra. Atleta competitivo y entrenador internacional (Francia, Reino Unido y México). Sesiones 100% en inglés o francés, con apoyo en español. Sesiones adaptadas tanto para adultos como para niños y jóvenes en Gran Santa Fe.",
         cred1Title: "Peleador Semi-Pro MMA (Récord 4-1)",
         cred1Desc: "Entrenador de Striking, Boxeo y Muay Thai con enfoque técnico y competitivo.",
         cred2Title: "Capitán & 4x Premiado (RB #26)",
@@ -460,10 +433,12 @@
         cred4Desc: "Sesiones en Inglés o Francés (apoyo en Español básico) en espacio privado para 1 a 4 personas (adultos y jóvenes/niños) en Gran Santa Fe—ideal para expats, familias y práctica de idioma.",
         step1Title: "Elige tu Disciplina y Objetivo",
         step2Title: "Elige el Formato o Paquete",
-        pkgHeader: "🔥 Paquetes 5 y 6 Semanas (8 y 12 Sesiones)",
+        pkgHeader: "🔥 Paquetes 5 y 6 Semanas (8 y 12 Sesiones) — Ahorra hasta $720 MXN",
         pkgSub: "Sesiones de 50 min",
         step3Title: "Selecciona Fecha y Horario",
-        calHint: "Desliza para elegir día (Lun–Sáb • 50 min/sesión)",
+        calHint: "Elige un día de la semana (Lun–Sáb • 50 min/sesión)",
+        prevWeek: "Semana anterior",
+        nextWeek: "Semana siguiente",
         slotsLabel: "Horarios disponibles:",
         bookedLabel: "Ocupado",
         step4Title: "Tus Datos y Confirmación",
@@ -485,7 +460,7 @@
         sumFocusLbl: "Enfoque:",
         sumFmtLbl: "Formato:",
         sumDtLbl: "Fecha y Hora:",
-        sumPriceLbl: "Inversión Estimada:",
+        sumPriceLbl: "Tarifa total:",
         whatsappBtn: "Solicitar Reserva por WhatsApp",
         whatsappNote: "Se abrirá WhatsApp (+52 999 691 1437) con tu resumen listo. El pago se realiza al confirmar tu horario.",
         rulesTitle: "Reglas del Laboratorio & Políticas",
@@ -514,11 +489,24 @@
         daysShort: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
         monthsShort: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
         syncing: "Actualizando agenda...",
-        synced: "Agenda en vivo ✓"
+                synced: "Agenda en vivo ✓",
+        howTitle: "¿Cómo funciona?",
+        how1Title: "Reserva en 4 pasos",
+        how1Desc: "Elige disciplina, formato, fecha y horario — y envíalo por WhatsApp en 1 minuto.",
+        how2Title: "Sesión de 50 minutos",
+        how2Desc: "50 minutos efectivos, con 10 minutos de preparación entre sesiones para que cada atleta empiece a tiempo.",
+        how3Title: "Confirmación por WhatsApp",
+        how3Desc: "Grivel confirma tu horario por WhatsApp. El pago se realiza al confirmar.",
+        langTitle: "Entrena en inglés o francés — y practica el idioma",
+        langDesc: "Las sesiones se dan 100% en inglés o en francés, con español de apoyo si hace falta. Haces deporte con un coach internacional y, de paso, practicas el idioma. Ideal para expats, familias y mexicanos que quieren mejorar su inglés o su francés.",
+        pricingNote: "Dúo y grupo: precio total a compartir entre los atletas, no por persona. Sesión de evaluación: $150 MXN, una sola vez.",
+        instaTitle: "Sigue el Lab en Instagram",
+        instaDesc: "Sesiones, striking, fútbol americano y vida de expat en Mérida.",
+        instaCta: "Ver @gringo_moutombo",
       },
       en: {
         heroSubtitle: "American Football • Striking • Strength & Conditioning",
-        heroDesc: 'Private 1-on-1 and small group training in Gran Santa Fe, Mérida. Intensive <strong class="text-white">50-minute sessions</strong> built for real performance.',
+        heroDesc: 'Private 1-on-1 and small group training in Gran Santa Fe, Mérida. Intensive <strong class="text-white">50-minute sessions</strong> built for real performance. Coached in English or French, with Spanish support — train while you practise the language.',
         badgeLoc: "📍 Gran Santa Fe, Mérida",
         badgeDur: "⏱ 50-Min Sessions",
         badgeCap: "🔒 Private Lab (1-4 athletes)",
@@ -526,7 +514,7 @@
         heroCta: "Book Your Session Now ↓",
         coachTag: "Head Coach & Founder",
         coachTitle: "Meet Your Coach • Coach Grivel (#26)",
-        coachBio: "Competitive athlete and international coach (experience across France, the UK & Mexico). Sessions coached in English or French, with basic Spanish support. Tailored for both adults and youth/kids in Gran Santa Fe.",
+        coachBio: "French coach, 15 years in England. Competitive athlete and international coach (France, the UK & Mexico). Sessions coached 100% in English or French, with Spanish support. Tailored for both adults and youth/kids in Gran Santa Fe.",
         cred1Title: "Semi-Pro MMA Fighter (4-1 Record)",
         cred1Desc: "Striking, Boxing & Muay Thai coach with technical and competitive fight preparation.",
         cred2Title: "Team Captain & 4x Award Winner (RB #26)",
@@ -537,10 +525,12 @@
         cred4Desc: "Sessions coached in English or French (with basic Spanish support) in an exclusive setup for 1–4 athletes (adults & youth/kids) in Gran Santa Fe—great for expats, families & language practice.",
         step1Title: "Choose Your Discipline & Goal",
         step2Title: "Choose Format or Package",
-        pkgHeader: "🔥 5 & 6-Week Packs (8 & 12 Sessions)",
+        pkgHeader: "🔥 5 & 6-Week Packs (8 & 12 Sessions) — Save up to $720 MXN",
         pkgSub: "50-min sessions",
         step3Title: "Select Date & Time Slot",
-        calHint: "Swipe to pick a date (Mon–Sat • 50 min/session)",
+        calHint: "Pick a day this week (Mon–Sat • 50 min/session)",
+        prevWeek: "Previous week",
+        nextWeek: "Next week",
         slotsLabel: "Available time slots:",
         bookedLabel: "Booked",
         step4Title: "Your Details & Confirmation",
@@ -562,7 +552,7 @@
         sumFocusLbl: "Focus:",
         sumFmtLbl: "Format:",
         sumDtLbl: "Date & Time:",
-        sumPriceLbl: "Estimated Rate:",
+        sumPriceLbl: "Total rate:",
         whatsappBtn: "Request Booking via WhatsApp",
         whatsappNote: "WhatsApp (+52 999 691 1437) will open with your pre-filled summary. Payment is arranged upon confirmation.",
         rulesTitle: "Lab Rules & Policies",
@@ -591,11 +581,24 @@
         daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         syncing: "Syncing schedule...",
-        synced: "Live schedule ✓"
+                synced: "Live schedule ✓",
+        howTitle: "How it works",
+        how1Title: "Book in 4 steps",
+        how1Desc: "Pick your discipline, format, date and time — then send it via WhatsApp in 1 minute.",
+        how2Title: "50-minute session",
+        how2Desc: "50 active minutes, with a 10-minute prep window between sessions so every athlete starts on time.",
+        how3Title: "Confirmed on WhatsApp",
+        how3Desc: "Grivel confirms your slot on WhatsApp. Payment is arranged upon confirmation.",
+        langTitle: "Train in English or French — and practise the language",
+        langDesc: "Sessions are coached 100% in English or French, with Spanish support when needed. You train with an international coach and practise the language at the same time. Ideal for expats, families and Mexicans who want to improve their English or French.",
+        pricingNote: "Duo & group: total price to split between athletes, not per person. Evaluation session: $150 MXN, one time only.",
+        instaTitle: "Follow the Lab on Instagram",
+        instaDesc: "Training, striking, American football and expat life in Mérida.",
+        instaCta: "See @gringo_moutombo",
       },
       fr: {
         heroSubtitle: "Football Américain • Striking • Préparation Physique",
-        heroDesc: 'Coaching privé et petits groupes à Gran Santa Fe, Mérida. Séances intensives de <strong class="text-white">50 minutes effectives</strong> axées sur les résultats.',
+        heroDesc: 'Coaching privé et petits groupes à Gran Santa Fe, Mérida. Séances intensives de <strong class="text-white">50 minutes effectives</strong> axées sur les résultats. Coaching en français ou en anglais, avec l’espagnol en soutien — fais du sport tout en pratiquant la langue.',
         badgeLoc: "📍 Gran Santa Fe, Mérida",
         badgeDur: "⏱ Séances de 50 min",
         badgeCap: "🔒 Studio Privé (1-4 pers.)",
@@ -603,7 +606,7 @@
         heroCta: "Réserver une Séance ↓",
         coachTag: "Head Coach & Fondateur",
         coachTitle: "Votre Coach • Coach Grivel (#26)",
-        coachBio: "Athlète compétiteur et coach international (expérience entre la France, le Royaume-Uni et le Mexique). Coaching principal en Français ou Anglais, avec soutien basique en Espagnol. Séances adaptées aussi bien aux adultes qu'aux enfants et jeunes à Gran Santa Fe.",
+        coachBio: "Coach français, 15 ans en Angleterre. Athlète compétiteur et coach international (France, Royaume-Uni et Mexique). Séances 100% en français ou en anglais, avec l’espagnol en soutien. Séances adaptées aussi bien aux adultes qu’aux enfants et jeunes à Gran Santa Fe.",
         cred1Title: "Combattant Semi-Pro MMA (Palmarès 4-1)",
         cred1Desc: "Coach de Striking, Boxe et Muay Thai avec approche technique et préparation combat.",
         cred2Title: "Capitaine & 4x Récompensé (RB #26)",
@@ -614,10 +617,12 @@
         cred4Desc: "Séances en Français ou Anglais (avec soutien basique en Espagnol) dans un espace privé (1 à 4 pers., adultes et enfants/jeunes) à Gran Santa Fe, idéal pour expats, familles et pratique des langues.",
         step1Title: "Choisis ta Discipline et ton Objectif",
         step2Title: "Choisis le Format ou Pack",
-        pkgHeader: "🔥 Packs 5 et 6 Semaines (8 et 12 Séances)",
+        pkgHeader: "🔥 Packs 5 et 6 Semaines (8 et 12 Séances) — Jusqu’à $720 MXN d’économie",
         pkgSub: "Séances de 50 min",
         step3Title: "Sélectionne la Date et l'Heure",
-        calHint: "Fais défiler pour choisir un jour (Lun–Sam • 50 min/séance)",
+        calHint: "Choisis un jour de la semaine (Lun–Sam • 50 min/séance)",
+        prevWeek: "Semaine précédente",
+        nextWeek: "Semaine suivante",
         slotsLabel: "Créneaux disponibles :",
         bookedLabel: "Complet",
         step4Title: "Tes Infos et Confirmation",
@@ -639,7 +644,7 @@
         sumFocusLbl: "Objectif :",
         sumFmtLbl: "Format :",
         sumDtLbl: "Date et Heure :",
-        sumPriceLbl: "Tarif Estimé :",
+        sumPriceLbl: "Tarif total :",
         whatsappBtn: "Demander la Réservation sur WhatsApp",
         whatsappNote: "WhatsApp (+52 999 691 1437) s'ouvrira avec ton récapitulatif prêt. Le règlement se fait à la confirmation.",
         rulesTitle: "Règles du Lab & Politiques",
@@ -668,7 +673,20 @@
         daysShort: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
         monthsShort: ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"],
         syncing: "Mise à jour agenda...",
-        synced: "Agenda en direct ✓"
+                synced: "Agenda en direct ✓",
+        howTitle: "Comment ça marche ?",
+        how1Title: "Réserve en 4 étapes",
+        how1Desc: "Choisis ta discipline, ton format, ta date et ton créneau — puis envoie ta demande sur WhatsApp en 1 minute.",
+        how2Title: "Séance de 50 minutes",
+        how2Desc: "50 minutes effectives, avec 10 minutes de préparation entre les séances pour que chaque athlète commence à l’heure.",
+        how3Title: "Confirmation sur WhatsApp",
+        how3Desc: "Grivel confirme ton créneau sur WhatsApp. Le règlement se fait à la confirmation.",
+        langTitle: "Entraîne-toi en français ou en anglais — et pratique la langue",
+        langDesc: "Les séances sont coachées 100 % en français ou en anglais, avec l’espagnol en soutien si besoin. Tu fais du sport avec un coach international et tu pratiques la langue en même temps. Idéal pour les expats, les familles et les Mexicains qui veulent progresser en anglais ou en français.",
+        pricingNote: "Duo et groupe : prix total à partager entre les athlètes, pas par personne. Séance d’évaluation : 150 $ MXN, une seule fois.",
+        instaTitle: "Suis le Lab sur Instagram",
+        instaDesc: "Séances, striking, football américain et vie d’expat à Mérida.",
+        instaCta: "Voir @gringo_moutombo",
       }
     };
 
@@ -726,13 +744,13 @@
       {
         id: 'duo',
         name: { es: 'Sesión Dúo (2 Personas)', en: 'Duo Session (2 Athletes)', fr: 'Séance Duo (2 Personnes)' },
-        desc: { es: 'Entrena en dúo (2 personas) durante 50 minutos.', en: 'Train as a duo (2 athletes) for 50 minutes.', fr: 'Entraînement en binôme (2 personnes) pendant 50 minutes.' },
+        desc: { es: 'Entrena en dúo (2 personas) durante 50 minutos. $500 MXN en total, a compartir entre los dos.', en: 'Train as a duo (2 athletes) for 50 minutes. $500 MXN total, to split between you.', fr: 'Entraînement en binôme (2 personnes) pendant 50 minutes. 500 $ MXN au total, à partager entre vous deux.' },
         price: '$500 MXN'
       },
       {
         id: 'group',
         name: { es: 'Grupo Reducido (3-4 Personas)', en: 'Small Group (3-4 Athletes)', fr: 'Petit Groupe (3-4 Personnes)' },
-        desc: { es: 'Sesión para 3 a 4 atletas • Máximo 4 personas para mantener calidad.', en: 'Session for 3–4 athletes • Capped at 4 athletes for high quality.', fr: 'Séance pour 3 à 4 athlètes • Limité à 4 personnes max.' },
+        desc: { es: 'Sesión para 3 a 4 atletas • Máximo 4 personas para mantener calidad. $600 MXN en total, a compartir.', en: 'Session for 3–4 athletes • Capped at 4 athletes for high quality. $600 MXN total, to split between you.', fr: 'Séance pour 3 à 4 athlètes • Limité à 4 personnes max. 600 $ MXN au total, à partager.' },
         price: '$600 MXN'
       }
     ];
@@ -751,192 +769,6 @@
         price: '$3,480 MXN'
       }
     ];
-
-    function persistBookedSlots() {
-      try {
-        localStorage.setItem(STORAGE_KEY_SLOTS, JSON.stringify(BOOKED_SLOTS));
-      } catch (e) {}
-      renderCoachBookedList();
-      syncToGithubIfConfigured();
-    }
-
-    function toggleCoachAuth() {
-      const modal = document.getElementById('coach-modal');
-      modal.classList.remove('hidden');
-      if (isCoachMode) {
-        document.getElementById('coach-pin-view').classList.add('hidden');
-        document.getElementById('coach-active-view').classList.remove('hidden');
-        refreshGithubStatusBadge();
-        renderCoachBookedList();
-      } else {
-        document.getElementById('coach-pin-view').classList.remove('hidden');
-        document.getElementById('coach-active-view').classList.add('hidden');
-        document.getElementById('coach-pin-error').classList.add('hidden');
-        document.getElementById('coach-pin-input').value = '';
-        setTimeout(() => document.getElementById('coach-pin-input').focus(), 50);
-      }
-    }
-
-    function closeCoachModal() {
-      document.getElementById('coach-modal').classList.add('hidden');
-    }
-
-    function verifyCoachPin() {
-      const val = document.getElementById('coach-pin-input').value.trim();
-      if (val === COACH_PIN) {
-        isCoachMode = true;
-        document.getElementById('coach-pin-view').classList.add('hidden');
-        document.getElementById('coach-active-view').classList.remove('hidden');
-        updateCoachBanner();
-        refreshGithubStatusBadge();
-        renderCoachBookedList();
-        renderSlots();
-      } else {
-        document.getElementById('coach-pin-error').classList.remove('hidden');
-      }
-    }
-
-    function logoutCoach() {
-      isCoachMode = false;
-      updateCoachBanner();
-      closeCoachModal();
-      renderSlots();
-    }
-
-    function updateCoachBanner() {
-      const statusEl = document.getElementById('sync-status');
-      const triggerEl = document.getElementById('coach-mode-trigger');
-      if (isCoachMode) {
-        if (statusEl) {
-          statusEl.innerHTML = '<button type="button" onclick="toggleCoachAuth()" class="px-2.5 py-1 rounded-full bg-[#D4AF37] text-black font-bold text-[10px] uppercase tracking-wider">⚡ Mode Coach (1 clic)</button>';
-        }
-        if (triggerEl) triggerEl.textContent = "⚡ Mode Coach Actif (Gérer)";
-      } else {
-        if (statusEl) statusEl.textContent = "";
-        if (triggerEl) triggerEl.textContent = "🔒 Mode Coach";
-      }
-    }
-
-    function toggleSlotBooked(dateStr, slot) {
-      const key = `${dateStr}|${slot}`;
-      const idx = BOOKED_SLOTS.indexOf(key);
-      if (idx >= 0) {
-        BOOKED_SLOTS.splice(idx, 1);
-      } else {
-        BOOKED_SLOTS.push(key);
-        BOOKED_SLOTS.sort();
-      }
-      persistBookedSlots();
-      renderSlots();
-      updateSummary();
-    }
-
-    function renderCoachBookedList() {
-      const listEl = document.getElementById('coach-booked-list');
-      const countEl = document.getElementById('booked-count');
-      if (!listEl || !countEl) return;
-      countEl.textContent = BOOKED_SLOTS.length;
-      if (BOOKED_SLOTS.length === 0) {
-        listEl.innerHTML = '<div class="text-neutral-500 italic py-1">Aucun créneau bloqué.</div>';
-        return;
-      }
-      listEl.innerHTML = BOOKED_SLOTS.map(item => {
-        const [d, s] = item.split('|');
-        return `
-          <div class="flex items-center justify-between bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-1.5">
-            <span class="text-neutral-200 font-medium">${d} • <span class="text-[#D4AF37]">${s}</span></span>
-            <button type="button" onclick="toggleSlotBooked('${d}', '${s}')" class="text-red-400 hover:text-red-300 font-bold text-[11px] px-1.5">Libérer ✕</button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function saveGithubToken() {
-      const tok = document.getElementById('gh-token-input').value.trim();
-      if (!tok) {
-        localStorage.removeItem(STORAGE_KEY_GH_TOKEN);
-      } else {
-        localStorage.setItem(STORAGE_KEY_GH_TOKEN, tok);
-        document.getElementById('gh-token-input').value = '';
-      }
-      refreshGithubStatusBadge();
-      if (tok) syncToGithubIfConfigured();
-    }
-
-    function refreshGithubStatusBadge() {
-      const badge = document.getElementById('gh-sync-badge');
-      if (!badge) return;
-      const tok = localStorage.getItem(STORAGE_KEY_GH_TOKEN);
-      if (tok) {
-        badge.textContent = "Connecté ✓";
-        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-emerald-900/60 text-emerald-300 font-bold";
-      } else {
-        badge.textContent = "Local uniquement";
-        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-400";
-      }
-    }
-
-    function buildUpdatedHtmlSource() {
-      const currentDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const serialized = JSON.stringify(BOOKED_SLOTS, null, 6);
-      return currentDoc.replace(
-        /const DEFAULT_BOOKED_SLOTS = \[[\s\S]*?\];/,
-        `const DEFAULT_BOOKED_SLOTS = ${serialized};`
-      );
-    }
-
-    function downloadUpdatedHtml() {
-      const updatedSource = buildUpdatedHtmlSource();
-      const blob = new Blob([updatedSource], { type: "text/html;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    async function syncToGithubIfConfigured() {
-      const tok = localStorage.getItem(STORAGE_KEY_GH_TOKEN);
-      const statusPush = document.getElementById('gh-push-status');
-      if (!tok) return;
-      if (statusPush) statusPush.textContent = "⏳ Publication sur GitHub en cours...";
-      try {
-        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE_PATH}`;
-        const getRes = await fetch(apiUrl, {
-          headers: {
-            "Authorization": `Bearer ${tok}`,
-            "Accept": "application/vnd.github+json"
-          }
-        });
-        if (!getRes.ok) throw new Error("Lecture GitHub impossible (" + getRes.status + ")");
-        const fileData = await getRes.json();
-        const sha = fileData.sha;
-        const decodedHtml = decodeURIComponent(escape(atob(fileData.content.replace(/\n/g, ''))));
-        const serialized = JSON.stringify(BOOKED_SLOTS, null, 6);
-        const newHtml = decodedHtml.replace(
-          /const DEFAULT_BOOKED_SLOTS = \[[\s\S]*?\];/,
-          `const DEFAULT_BOOKED_SLOTS = ${serialized};`
-        );
-        const encodedContent = btoa(unescape(encodeURIComponent(newHtml)));
-        const putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers: {
-            "Authorization": `Bearer ${tok}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message: "Mise à jour créneaux Coach GM26",
-            content: encodedContent,
-            sha: sha
-          })
-        });
-        if (!putRes.ok) throw new Error("Écriture GitHub impossible (" + putRes.status + ")");
-        if (statusPush) statusPush.textContent = "✅ Site public mis à jour sur GitHub !";
-      } catch (e) {
-        if (statusPush) statusPush.textContent = "⚠️ Erreur synchro GitHub : " + e.message;
-      }
-    }
 
     function generateCalendarDays() {
       const start = new Date(2026, 11, 7); // Monday Dec 7, 2026
@@ -963,6 +795,15 @@
     }
 
     const CALENDAR_DAYS = generateCalendarDays();
+
+    // Pagination par semaine : 6 jours (lun-sam) par page, en partant du
+    // lundi 7 dec 2026. CALENDAR_DAYS commence un lundi et ne contient pas
+    // de dimanche, donc chaque semaine est un bloc de 6 jours.
+    const CALENDAR_WEEKS = [];
+    for (let i = 0; i < CALENDAR_DAYS.length; i += 6) {
+      CALENDAR_WEEKS.push(CALENDAR_DAYS.slice(i, i + 6));
+    }
+    let currentWeekIndex = 0;
 
     function getSlotsForDow(dow) {
       const slots = [];
@@ -1013,6 +854,10 @@
       document.getElementById('pkg-sub').textContent = t.pkgSub;
       document.getElementById('step3-title').textContent = t.step3Title;
       document.getElementById('cal-hint').textContent = t.calHint;
+      document.getElementById('prev-week-btn').setAttribute('aria-label', t.prevWeek);
+      document.getElementById('prev-week-btn').setAttribute('title', t.prevWeek);
+      document.getElementById('next-week-btn').setAttribute('aria-label', t.nextWeek);
+      document.getElementById('next-week-btn').setAttribute('title', t.nextWeek);
       document.getElementById('slots-label').textContent = t.slotsLabel;
       document.getElementById('step4-title').textContent = t.step4Title;
 
@@ -1040,6 +885,20 @@
       document.getElementById('whatsapp-btn-text').textContent = t.whatsappBtn;
       document.getElementById('whatsapp-note').textContent = t.whatsappNote;
       document.getElementById('rules-title').innerHTML = `<span>📋</span> <span>${t.rulesTitle}</span>`;
+
+      document.getElementById('how-title').textContent = t.howTitle;
+      document.getElementById('how-1-title').textContent = t.how1Title;
+      document.getElementById('how-1-desc').textContent = t.how1Desc;
+      document.getElementById('how-2-title').textContent = t.how2Title;
+      document.getElementById('how-2-desc').textContent = t.how2Desc;
+      document.getElementById('how-3-title').textContent = t.how3Title;
+      document.getElementById('how-3-desc').textContent = t.how3Desc;
+      document.getElementById('lang-title').textContent = t.langTitle;
+      document.getElementById('lang-desc').textContent = t.langDesc;
+      document.getElementById('pricing-note').textContent = t.pricingNote;
+      document.getElementById('insta-title').textContent = t.instaTitle;
+      document.getElementById('insta-desc').textContent = t.instaDesc;
+      document.getElementById('insta-cta').textContent = t.instaCta;
 
       const rulesUl = document.getElementById('rules-list');
       rulesUl.innerHTML = t.rules.map(r => `<li class="flex items-start gap-2"><span class="text-[#D4AF37] mt-0.5">•</span><span>${r}</span></li>`).join('');
@@ -1160,13 +1019,24 @@
       updateSummary();
     }
 
+    function formatWeekLabel(weekDays) {
+      const t = I18N[currentLang];
+      const first = weekDays[0];
+      const last = weekDays[weekDays.length - 1];
+      return `${first.dayNum} ${t.monthsShort[first.monthIdx]} – ${last.dayNum} ${t.monthsShort[last.monthIdx]} ${last.year}`;
+    }
+
     function renderDateStrip() {
       const strip = document.getElementById('date-strip');
       const t = I18N[currentLang];
-      strip.innerHTML = CALENDAR_DAYS.map(d => {
+      const weekDays = CALENDAR_WEEKS[currentWeekIndex] || CALENDAR_WEEKS[0];
+      document.getElementById('week-label').textContent = formatWeekLabel(weekDays);
+      document.getElementById('prev-week-btn').disabled = currentWeekIndex <= 0;
+      document.getElementById('next-week-btn').disabled = currentWeekIndex >= CALENDAR_WEEKS.length - 1;
+      strip.innerHTML = weekDays.map(d => {
         const isSel = d.dateStr === selectedDateStr;
         return `
-          <button type="button" onclick="selectDate('${d.dateStr}')" class="shrink-0 w-16 py-2.5 rounded-xl border text-center transition cursor-pointer ${isSel ? 'border-[#D4AF37] bg-[#D4AF37] text-black font-extrabold' : 'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'}">
+          <button type="button" onclick="selectDate('${d.dateStr}')" class="w-full min-w-0 py-2.5 rounded-xl border text-center transition cursor-pointer ${isSel ? 'border-[#D4AF37] bg-[#D4AF37] text-black font-extrabold' : 'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'}">
             <div class="text-[10px] uppercase tracking-wider ${isSel ? 'text-black/80' : 'text-neutral-400'}">${t.daysShort[d.dow]}</div>
             <div class="text-lg font-bold leading-tight">${d.dayNum}</div>
             <div class="text-[10px] uppercase ${isSel ? 'text-black/80' : 'text-neutral-500'}">${t.monthsShort[d.monthIdx]}</div>
@@ -1175,9 +1045,26 @@
       }).join('');
     }
 
+    function changeWeek(delta) {
+      const next = Math.max(0, Math.min(CALENDAR_WEEKS.length - 1, currentWeekIndex + delta));
+      if (next === currentWeekIndex) return;
+      currentWeekIndex = next;
+      const weekDays = CALENDAR_WEEKS[currentWeekIndex];
+      // La semaine a change : le jour selectionne n'est plus visible.
+      // On prend le premier jour de la nouvelle semaine ; renderSlots()
+      // choisira ensuite le premier creneau libre de ce jour-la.
+      selectedDateStr = weekDays[0].dateStr;
+      selectedSlotStr = '';
+      renderDateStrip();
+      renderSlots();
+      updateSummary();
+    }
+
     function selectDate(dateStr) {
       selectedDateStr = dateStr;
       selectedSlotStr = '';
+      const idx = CALENDAR_WEEKS.findIndex(w => w.some(d => d.dateStr === dateStr));
+      if (idx >= 0) currentWeekIndex = idx;
       renderDateStrip();
       renderSlots();
       updateSummary();
@@ -1199,24 +1086,7 @@
         const isBooked = BOOKED_SLOTS.includes(`${dayObj.dateStr}|${slot}`);
         const isSel = !isBooked && slot === selectedSlotStr;
 
-        if (isCoachMode) {
-          if (isBooked) {
-            return `
-              <button type="button" onclick="toggleSlotBooked('${dayObj.dateStr}', '${slot}')" class="py-2.5 px-2 rounded-xl border border-red-800/70 bg-red-950/30 text-red-300 text-xs font-medium cursor-pointer flex flex-col items-center justify-center hover:border-red-500">
-                <span class="line-through">${slot}</span>
-                <span class="text-[10px] uppercase tracking-wider text-red-400 font-bold">${t.bookedLabel} (Tap = Libérer)</span>
-              </button>
-            `;
-          }
-          return `
-            <button type="button" onclick="toggleSlotBooked('${dayObj.dateStr}', '${slot}')" class="py-2.5 px-2 rounded-xl border border-emerald-800/50 bg-neutral-900 text-neutral-200 text-xs font-semibold transition cursor-pointer flex flex-col items-center justify-center hover:border-[#D4AF37]">
-              <span>${slot}</span>
-              <span class="text-[10px] uppercase tracking-wider text-emerald-400/80 font-bold">Libre (Tap = Bloquer)</span>
-            </button>
-          `;
-        }
-
-        if (isBooked) {
+if (isBooked) {
           return `
             <button type="button" disabled class="py-2.5 px-2 rounded-xl border border-neutral-900 bg-neutral-950/60 text-neutral-600 text-xs font-medium cursor-not-allowed flex flex-col items-center justify-center">
               <span class="line-through">${slot}</span>
@@ -1255,47 +1125,7 @@
       document.getElementById('sum-price-val').textContent = fmt.price;
     }
 
-    function sendQuickClientReply(type) {
-      const clientName = (document.getElementById('qr-client-name').value.trim() || 'Atleta');
-      const rawPhone = document.getElementById('qr-client-phone').value.trim();
-      const slotInfo = document.getElementById('qr-slot-info').value.trim();
-      const lang = document.getElementById('qr-lang').value;
-
-      const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
-      if (!cleanPhone) {
-        alert("Entre le numéro WhatsApp du client (ex: +52 999...)");
-        document.getElementById('qr-client-phone').focus();
-        return;
-      }
-
-      const slotPartEs = slotInfo ? ` para *${slotInfo}*` : '';
-      const slotPartEn = slotInfo ? ` for *${slotInfo}*` : '';
-      const slotPartFr = slotInfo ? ` pour *${slotInfo}*` : '';
-
-      let msg = '';
-      if (type === 'confirm') {
-        if (lang === 'es') {
-          msg = `¡Hola ${clientName}! ✅ Tu sesión en *GM26 PERFORMANCE LAB*${slotPartEs} está *CONFIRMADA*.\n\n📍 *Ubicación:* Gran Santa Fe, Mérida (llega 5 min antes con ropa deportiva, agua y toalla).\n\n¡Nos vemos en el Lab! 💪🔥`;
-        } else if (lang === 'en') {
-          msg = `Hi ${clientName}! ✅ Your session at *GM26 PERFORMANCE LAB*${slotPartEn} is *CONFIRMED*.\n\n📍 *Location:* Gran Santa Fe, Mérida (please arrive 5 mins early with workout gear, water & towel).\n\nSee you at the Lab! 💪🔥`;
-        } else {
-          msg = `Salut ${clientName} ! ✅ Ta séance au *GM26 PERFORMANCE LAB*${slotPartFr} est *CONFIRMÉE*.\n\n📍 *Lieu :* Gran Santa Fe, Mérida (arrive 5 min avant avec tenue de sport, eau et serviette).\n\nÀ très vite au Lab ! 💪🔥`;
-        }
-      } else {
-        if (lang === 'es') {
-          msg = `¡Hola ${clientName}! Gracias por escribir a *GM26 PERFORMANCE LAB*. ❌ El horario solicitado${slotPartEs} ya está ocupado.\n\n¿Te gustaría que revisemos otro horario disponible en el calendario?`;
-        } else if (lang === 'en') {
-          msg = `Hi ${clientName}! Thanks for reaching out to *GM26 PERFORMANCE LAB*. ❌ The requested slot${slotPartEn} is already booked.\n\nWould you like to pick another available slot on the schedule?`;
-        } else {
-          msg = `Salut ${clientName} ! Merci pour ta demande au *GM26 PERFORMANCE LAB*. ❌ Le créneau demandé${slotPartFr} est déjà réservé.\n\nSouhaites-tu choisir un autre créneau disponible sur le planning ?`;
-        }
-      }
-
-      const url = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
-    }
-
-    function sendToWhatsApp() {
+function sendToWhatsApp() {
       const t = I18N[currentLang];
       const nameInput = document.getElementById('athlete-name').value.trim();
       const phoneInput = document.getElementById('athlete-phone').value.trim();
@@ -1350,7 +1180,7 @@
 
     // Initialize page
     setLanguage('es');
-    updateCoachBanner();
+    loadBookedSlots();
   </script>
 </body>
 </html>
