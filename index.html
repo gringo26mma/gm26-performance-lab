@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GM26 PERFORMANCE LAB | Gran Santa Fe, Mérida</title>
+  <meta name="description" content="GM26 Performance Lab — Entrenamiento privado en mi jardín en Gran Santa Fe, Mérida. Fútbol americano, striking (boxeo / Muay Thai / MMA) y preparación física. Sesiones de 50 min para 1 a 4 personas, en inglés o francés, con español de apoyo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GM26 PERFORMANCE LAB | Gran Santa Fe, Mérida" />
+  <meta property="og:description" content="Entrenamiento privado en mi jardín en Gran Santa Fe, Mérida. Fútbol americano, striking y preparación física — sesiones de 50 min, en inglés o francés." />
+  <meta property="og:url" content="https://gringo26mma.github.io/gm26-performance-lab/" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0A'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='%23D4AF37'%3E26%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,7 +117,7 @@
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-300 mb-6">
         <span class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-800" id="badge-loc">📍 Gran Santa Fe, Mérida</span>
         <span class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-800" id="badge-dur">⏱ Sesiones de 50 min</span>
-        <span class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-800" id="badge-cap">🔒 Estudio Privado (1-4 pers.)</span>
+        <span class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-800" id="badge-cap">🔒 Estudio privado en mi jardín (1-4 pers.)</span>
         <span class="px-3 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F3E5AB] font-semibold" id="badge-lang">🌐 Coaching ES / EN / FR</span>
       </div>
 
@@ -164,8 +174,8 @@
         <div class="p-3.5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex items-start gap-3">
           <span class="text-lg">🔒</span>
           <div>
-            <h3 id="cred-4-title" class="text-sm font-bold text-white font-sans">Laboratorio Privado en Gran Santa Fe</h3>
-            <p id="cred-4-desc" class="text-xs text-neutral-400 mt-0.5">Mi espacio al aire libre, exclusivo para 1 a 4 personas, sin filas ni distracciones de gimnasio comercial.</p>
+            <h3 id="cred-4-title" class="text-sm font-bold text-white font-sans">Mi jardín privado en Gran Santa Fe</h3>
+            <p id="cred-4-desc" class="text-xs text-neutral-400 mt-0.5">Mi jardín privado al aire libre, exclusivo para 1 a 4 personas, sin filas ni distracciones de gimnasio comercial.</p>
           </div>
         </div>
       </div>
@@ -272,6 +282,8 @@
           <span id="week-label" class="text-sm font-bold text-white text-center"></span>
           <button type="button" id="next-week-btn" onclick="changeWeek(1)" aria-label="Semana siguiente" class="w-9 h-9 shrink-0 rounded-xl border border-neutral-800 bg-neutral-900 text-[#D4AF37] text-lg font-bold leading-none transition cursor-pointer hover:border-[#D4AF37] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-800">›</button>
         </div>
+
+        <p id="opening-note" class="text-xs text-neutral-400">📅 Apertura: lunes 7 de diciembre de 2026 — las reservas abren ese día.</p>
 
         <!-- Compact Week Date Picker (6 days, Mon–Sat) -->
         <div id="date-strip" class="grid grid-cols-6 gap-1.5 sm:gap-2"></div>
@@ -396,6 +408,8 @@
     let BOOKED_SLOTS = [...DEFAULT_BOOKED_SLOTS];
 
     async function loadBookedSlots() {
+      const syncEl = document.getElementById('sync-status');
+      if (syncEl) syncEl.textContent = I18N[currentLang].syncing;
       try {
         const res = await fetch(BLOCKED_SLOTS_URL, { cache: 'no-store' });
         if (res.ok) {
@@ -403,6 +417,7 @@
           if (Array.isArray(data)) BOOKED_SLOTS = data;
         }
       } catch (e) {}
+      if (syncEl) syncEl.textContent = I18N[currentLang].synced;
       renderDateStrip();
       renderSlots();
       updateSummary();
@@ -423,7 +438,7 @@
         heroDesc: 'Entreno en privado y en grupos reducidos en Gran Santa Fe, Mérida. Sesiones intensivas de <strong class="text-white">50 minutos efectivos</strong> enfocadas en resultados reales. Doy coaching en inglés o francés, con español de apoyo — entrena y practica el idioma al mismo tiempo.',
         badgeLoc: "📍 Gran Santa Fe, Mérida",
         badgeDur: "⏱ Sesiones de 50 min",
-        badgeCap: "🔒 Estudio Privado (1-4 pers.)",
+        badgeCap: "🔒 Estudio privado en mi jardín (1-4 pers.)",
         badgeLang: "🌐 Coaching EN / FR (ES básico)",
         heroCta: "Reservar Sesión Ahora ↓",
         coachTag: "Head Coach & Founder",
@@ -435,14 +450,15 @@
         cred2Desc: "Fui MVP del equipo, Jugador Ofensivo del Año, máximo anotador de touchdowns y líder en yardas por tierra (Leigh Miners UK).",
         cred3Title: "Coach Juvenil Fútbol Americano & Flag",
         cred3Desc: "Formo y desarrollo a los jóvenes atletas en categorías infantiles y juveniles (Academia U10 y U11).",
-        cred4Title: "Laboratorio Privado • Coaching EN / FR",
-        cred4Desc: "Doy las sesiones en inglés o francés (apoyo en español básico) en mi espacio privado para 1 a 4 personas (adultos y jóvenes/niños) en Gran Santa Fe — ideal para expats, familias y práctica de idioma.",
+        cred4Title: "Mi jardín privado • Coaching EN / FR",
+        cred4Desc: "Doy las sesiones en inglés o francés (apoyo en español básico) en mi jardín privado para 1 a 4 personas (adultos y jóvenes/niños) en Gran Santa Fe — ideal para expats, familias y práctica de idioma.",
         step1Title: "Elige tu Disciplina y Objetivo",
         step2Title: "Elige el Formato o Paquete",
         pkgHeader: "🔥 Paquetes 5 y 6 Semanas (8 y 12 Sesiones) — Ahorra hasta $720 MXN",
         pkgSub: "Sesiones de 50 min",
         step3Title: "Selecciona Fecha y Horario",
         calHint: "Elige un día de la semana (Lun–Sáb • 50 min/sesión)",
+        openingNote: "📅 Apertura: lunes 7 de diciembre de 2026 — las reservas abren ese día.",
         prevWeek: "Semana anterior",
         nextWeek: "Semana siguiente",
         slotsLabel: "Horarios disponibles:",
@@ -527,7 +543,7 @@
         heroDesc: 'I coach private 1-on-1 and small group training in Gran Santa Fe, Mérida. Intensive <strong class="text-white">50-minute sessions</strong> built for real performance. I coach in English or French, with Spanish support — train while you practise the language.',
         badgeLoc: "📍 Gran Santa Fe, Mérida",
         badgeDur: "⏱ 50-Min Sessions",
-        badgeCap: "🔒 Private Lab (1-4 athletes)",
+        badgeCap: "🔒 Private garden studio (1-4 athletes)",
         badgeLang: "🌐 Coaching EN / FR (Basic ES)",
         heroCta: "Book Your Session Now ↓",
         coachTag: "Head Coach & Founder",
@@ -539,14 +555,15 @@
         cred2Desc: "I was Team MVP, Offensive Player of the Year, and led the team in touchdowns & rushing yards (Leigh Miners UK).",
         cred3Title: "Youth American & Flag Football Coach",
         cred3Desc: "I coach athletic development and fundamentals for youth athletes (U10 & U11 Academy).",
-        cred4Title: "Private Lab • Coaching in EN / FR",
-        cred4Desc: "I coach in English or French (with basic Spanish support) in my private space for 1–4 athletes (adults & youth/kids) in Gran Santa Fe — great for expats, families & language practice.",
+        cred4Title: "My private garden studio • Coaching in EN / FR",
+        cred4Desc: "I coach in English or French (with basic Spanish support) in my private garden studio for 1–4 athletes (adults & youth/kids) in Gran Santa Fe — great for expats, families & language practice.",
         step1Title: "Choose Your Discipline & Goal",
         step2Title: "Choose Format or Package",
         pkgHeader: "🔥 5 & 6-Week Packs (8 & 12 Sessions) — Save up to $720 MXN",
         pkgSub: "50-min sessions",
         step3Title: "Select Date & Time Slot",
         calHint: "Pick a day this week (Mon–Sat • 50 min/session)",
+        openingNote: "📅 Opening: Monday, December 7, 2026 — bookings open that day.",
         prevWeek: "Previous week",
         nextWeek: "Next week",
         slotsLabel: "Available time slots:",
@@ -631,7 +648,7 @@
         heroDesc: 'Je coache en privé et en petits groupes à Gran Santa Fe, Mérida. Séances intensives de <strong class="text-white">50 minutes effectives</strong> axées sur les résultats. Je coache en français ou en anglais, avec l’espagnol en soutien — fais du sport tout en pratiquant la langue.',
         badgeLoc: "📍 Gran Santa Fe, Mérida",
         badgeDur: "⏱ Séances de 50 min",
-        badgeCap: "🔒 Studio Privé (1-4 pers.)",
+        badgeCap: "🔒 Studio privé en plein air (1-4 pers.)",
         badgeLang: "🌐 Coaching FR / EN (ES de soutien)",
         heroCta: "Réserver une Séance ↓",
         coachTag: "Head Coach & Fondateur",
@@ -643,14 +660,15 @@
         cred2Desc: "J'ai été MVP de l'équipe, Joueur Offensif de l'Année, meilleur marqueur de touchdowns et meilleur coureur (Leigh Miners UK).",
         cred3Title: "Coach Jeunes Football Américain & Flag",
         cred3Desc: "Je forme et développe les jeunes athlètes (Académie U10 et U11).",
-        cred4Title: "Studio Privé • Coaching FR / EN",
-        cred4Desc: "Je donne mes séances en français ou en anglais (avec soutien basique en espagnol) dans mon espace privé (1 à 4 pers., adultes et enfants/jeunes) à Gran Santa Fe, idéal pour expats, familles et pratique des langues.",
+        cred4Title: "Mon jardin privé • Coaching FR / EN",
+        cred4Desc: "Je donne mes séances en français ou en anglais (avec soutien basique en espagnol) dans mon jardin privé (1 à 4 pers., adultes et enfants/jeunes) à Gran Santa Fe, idéal pour expats, familles et pratique des langues.",
         step1Title: "Choisis ta Discipline et ton Objectif",
         step2Title: "Choisis le Format ou Pack",
         pkgHeader: "🔥 Packs 5 et 6 Semaines (8 et 12 Séances) — Jusqu’à $720 MXN d’économie",
         pkgSub: "Séances de 50 min",
         step3Title: "Sélectionne la Date et l'Heure",
         calHint: "Choisis un jour de la semaine (Lun–Sam • 50 min/séance)",
+        openingNote: "📅 Ouverture : lundi 7 décembre 2026 — les réservations ouvrent ce jour-là.",
         prevWeek: "Semaine précédente",
         nextWeek: "Semaine suivante",
         slotsLabel: "Créneaux disponibles :",
@@ -896,6 +914,9 @@
       document.getElementById('pkg-sub').textContent = t.pkgSub;
       document.getElementById('step3-title').textContent = t.step3Title;
       document.getElementById('cal-hint').textContent = t.calHint;
+      document.getElementById('opening-note').textContent = t.openingNote;
+      const syncEl = document.getElementById('sync-status');
+      if (syncEl && syncEl.textContent) syncEl.textContent = t.synced;
       document.getElementById('prev-week-btn').setAttribute('aria-label', t.prevWeek);
       document.getElementById('prev-week-btn').setAttribute('title', t.prevWeek);
       document.getElementById('next-week-btn').setAttribute('aria-label', t.nextWeek);
