@@ -1352,6 +1352,32 @@ function sendToWhatsApp() {
 
       const message = lines.join("\n");
       const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+
+      // Email notification (backup): same booking sent to Grivel's Gmail via FormSubmit.
+      // Fire-and-forget — never blocks WhatsApp; one email per booking.
+      const bookingKey = [nameInput, selectedDateStr, selectedSlotStr, fmt.id].join('|');
+      if (window.__gm26EmailSentFor !== bookingKey) {
+        window.__gm26EmailSentFor = bookingKey;
+        try {
+          const fd = new FormData();
+          fd.append('Nombre', nameInput);
+          fd.append('WhatsApp', phoneInput);
+          fd.append('Disciplina', disc.name[currentLang]);
+          fd.append('Objetivo', focus[currentLang]);
+          fd.append('Formato', fmt.name[currentLang]);
+          fd.append('Fecha y Hora', dateFormatted);
+          fd.append('Idioma', sessionLangVal);
+          fd.append('Nivel', levelVal);
+          fd.append('Tarifa estimada', fmt.price);
+          if (noteVal) fd.append('Nota', noteVal);
+          fd.append('_subject', 'Nueva reserva GM26 — ' + dateFormatted + ' — ' + nameInput);
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_honey', '');
+          fetch('https://formsubmit.co/a8dc00373bca44881b31174fd64cf316', { method: 'POST', body: fd, mode: 'no-cors' }).catch(function(){});
+        } catch (e) { /* email backup must never break the booking */ }
+      }
+
       window.open(url, '_blank');
     }
 
