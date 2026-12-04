@@ -126,10 +126,10 @@
       </a>
 
       <div class="grid grid-cols-4 gap-2 mt-7 pt-5 border-t border-neutral-800/80 text-center">
-        <div><div class="stat-num">4-1</div><div class="stat-lbl">MMA semi-pro</div></div>
-        <div><div class="stat-num">#26</div><div class="stat-lbl">RB · Capitaine</div></div>
-        <div><div class="stat-num">15 ans</div><div class="stat-lbl">UK · France</div></div>
-        <div><div class="stat-num">1–10</div><div class="stat-lbl">pers. / séance</div></div>
+        <div><div class="stat-num">50 min</div><div class="stat-lbl" id="stat-1-lbl">por sesión</div></div>
+        <div><div class="stat-num">1–10</div><div class="stat-lbl" id="stat-2-lbl">personas / sesión</div></div>
+        <div><div class="stat-num">3</div><div class="stat-lbl" id="stat-3-lbl">disciplinas</div></div>
+        <div><div class="stat-num">EN · FR</div><div class="stat-lbl" id="stat-4-lbl">+ ES de apoyo</div></div>
       </div>
     </section>
 
@@ -477,6 +477,10 @@
         badgeCap: "🔒 Estudio privado en mi jardín",
         badgeLang: "🌐 Coaching EN / FR • ES de apoyo",
         heroCta: "Reservar Sesión Ahora ↓",
+        stat1Lbl: "por sesión",
+        stat2Lbl: "personas / sesión",
+        stat3Lbl: "disciplinas",
+        stat4Lbl: "+ ES de apoyo",
         coachTag: "Head Coach & Founder",
         coachTitle: "Sobre mí • Grivel (#26)",
         coachBio: "Soy coach francés, 15 años en Inglaterra. Soy atleta competitivo y entrenador internacional (Francia, Reino Unido y México). Doy las sesiones 100% en inglés o francés, con apoyo en español. Adapto las sesiones tanto para adultos como para niños y jóvenes en Gran Santa Fe.",
@@ -592,6 +596,10 @@
         badgeCap: "🔒 Private garden studio",
         badgeLang: "🌐 Coaching EN / FR • ES support",
         heroCta: "Book Your Session Now ↓",
+        stat1Lbl: "per session",
+        stat2Lbl: "athletes / session",
+        stat3Lbl: "disciplines",
+        stat4Lbl: "+ ES support",
         coachTag: "Head Coach & Founder",
         coachTitle: "About Me • Grivel (#26)",
         coachBio: "I'm a French coach, 15 years in England. I'm a competitive athlete and international coach (France, the UK & Mexico). I coach sessions 100% in English or French, with Spanish support. I tailor every session for adults and youth/kids in Gran Santa Fe.",
@@ -707,6 +715,10 @@
         badgeCap: "🔒 Studio privé en plein air",
         badgeLang: "🌐 Coaching FR / EN • ES en soutien",
         heroCta: "Réserver une Séance ↓",
+        stat1Lbl: "par séance",
+        stat2Lbl: "pers. / séance",
+        stat3Lbl: "disciplines",
+        stat4Lbl: "+ ES en soutien",
         coachTag: "Head Coach & Fondateur",
         coachTitle: "À propos de moi • Grivel (#26)",
         coachBio: "Je suis coach français, 15 ans en Angleterre. Je suis athlète compétiteur et coach international (France, Royaume-Uni et Mexique). Je donne mes séances 100 % en français ou en anglais, avec l’espagnol en soutien. J’adapte chaque séance aussi bien aux adultes qu’aux enfants et aux jeunes à Gran Santa Fe.",
@@ -967,6 +979,10 @@
       document.getElementById('badge-cap').textContent = t.badgeCap;
       document.getElementById('badge-lang').textContent = t.badgeLang;
       document.getElementById('hero-cta').textContent = t.heroCta;
+      document.getElementById('stat-1-lbl').textContent = t.stat1Lbl;
+      document.getElementById('stat-2-lbl').textContent = t.stat2Lbl;
+      document.getElementById('stat-3-lbl').textContent = t.stat3Lbl;
+      document.getElementById('stat-4-lbl').textContent = t.stat4Lbl;
 
       document.getElementById('coach-tag').textContent = t.coachTag;
       document.getElementById('coach-title').textContent = t.coachTitle;
