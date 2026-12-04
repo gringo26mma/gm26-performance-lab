@@ -9,10 +9,12 @@
   <meta property="og:title" content="GM26 PERFORMANCE LAB | Gran Santa Fe, Mérida" />
   <meta property="og:description" content="Entrenamiento privado en mi jardín en Gran Santa Fe, Mérida. Fútbol americano, striking y preparación física — sesiones de 50 min, en inglés o francés." />
   <meta property="og:url" content="https://gringo26mma.github.io/gm26-performance-lab/" />
+  <meta property="og:image" content="https://gringo26mma.github.io/gm26-performance-lab/photos/graham-victoire-drapeau.jpg" />
+  <meta name="twitter:image" content="https://gringo26mma.github.io/gm26-performance-lab/photos/graham-victoire-drapeau.jpg" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="fr_FR" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0A'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='%23D4AF37'%3E26%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -111,7 +113,7 @@
         Fútbol Americano • Striking • Preparación Física
       </p>
       <p id="hero-desc" class="text-sm sm:text-base text-neutral-300 max-w-xl mx-auto leading-relaxed mb-6">
-        Entreno en privado y en grupo en Gran Santa Fe, Mérida. Sesiones intensivas de <strong class="text-white">50 minutos efectivos</strong> enfocadas en resultados reales.
+        Entreno en privado y en grupo en Gran Santa Fe, Mérida. Sesiones intensivas de <strong class="text-white">50 minutos efectivos</strong> enfocadas en resultados reales. Doy coaching en inglés o francés, con español de apoyo — entrena y practica el idioma al mismo tiempo.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-300 mb-6">
@@ -146,7 +148,7 @@
       </div>
 
       <p id="coach-bio" class="text-sm text-neutral-300 leading-relaxed">
-        Soy atleta competitivo y entrenador internacional (Francia, Reino Unido y México). Doy las sesiones 100% en inglés o francés, con apoyo en español. Adapto las sesiones tanto para adultos como para niños y jóvenes en Gran Santa Fe.
+        Soy coach francés, 15 años en Inglaterra. Soy atleta competitivo y entrenador internacional (Francia, Reino Unido y México). Doy las sesiones 100% en inglés o francés, con apoyo en español. Adapto las sesiones tanto para adultos como para niños y jóvenes en Gran Santa Fe.
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -174,8 +176,8 @@
         <div class="p-3.5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex items-start gap-3">
           <span class="text-lg">🔒</span>
           <div>
-            <h3 id="cred-4-title" class="text-sm font-bold text-white font-sans">Mi jardín privado en Gran Santa Fe</h3>
-            <p id="cred-4-desc" class="text-xs text-neutral-400 mt-0.5">Mi jardín privado al aire libre, sesiones de 1 a 4 personas y grupos hasta 10, sin filas ni distracciones de gimnasio comercial.</p>
+            <h3 id="cred-4-title" class="text-sm font-bold text-white font-sans">Mi jardín privado • Coaching EN / FR</h3>
+            <p id="cred-4-desc" class="text-xs text-neutral-400 mt-0.5">Doy las sesiones en inglés o francés (con español de apoyo) en mi jardín privado, sesiones de 1 a 4 personas y grupos hasta 10 (adultos y jóvenes/niños) en Gran Santa Fe — ideal para expats, familias y práctica de idioma.</p>
           </div>
         </div>
       </div>
@@ -223,7 +225,7 @@
         <div class="how-card">
           <span class="how-num">2</span>
           <h3 id="how-2-title" class="text-sm font-bold text-white mt-2">Sesión de 50 minutos</h3>
-          <p id="how-2-desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">50 minutos efectivos, con 10 minutos de preparación entre sesiones para que cada atleta empiece a tiempo.</p>
+          <p id="how-2-desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">50 minutos efectivos, con 10 minutos de transición entre sesiones para que cada atleta empiece a tiempo.</p>
         </div>
         <div class="how-card">
           <span class="how-num">3</span>
@@ -362,7 +364,7 @@
             <select id="session-lang" class="w-full rounded-xl bg-neutral-900 border border-neutral-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
               <option value="English">English (Principal)</option>
               <option value="Français">Français (Principal)</option>
-              <option value="Español (Apoyo básico)">Español (Apoyo básico)</option>
+              <option value="Español">Español (Apoyo básico)</option>
             </select>
           </div>
         </div>
@@ -381,7 +383,7 @@
             <span class="text-white font-semibold text-right" id="sum-disc-val">-</span>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-neutral-400" id="sum-focus-lbl">Enfoque:</span>
+            <span class="text-neutral-400" id="sum-focus-lbl">Objetivo:</span>
             <span class="text-white font-semibold text-right" id="sum-focus-val">-</span>
           </div>
           <div class="flex justify-between gap-2">
@@ -465,7 +467,7 @@
     let selectedDisciplineId = 'football';
     let selectedFocusIndex = 0;
     let selectedFormatId = 'eval';
-    let selectedDateStr = '2026-12-07';
+    let selectedDateStr = '2026-12-14';
     let selectedSlotStr = '';
 
     const I18N = {
@@ -491,7 +493,7 @@
         cred3Title: "Coach Juvenil Fútbol Americano & Flag",
         cred3Desc: "Fui entrenador juvenil de fútbol americano en Inglaterra, en la Academia de los Leigh Miners (categorías U10 y U11).",
         cred4Title: "Mi jardín privado • Coaching EN / FR",
-        cred4Desc: "Doy las sesiones en inglés o francés (apoyo en español básico) en mi jardín privado, sesiones de 1 a 4 personas y grupos hasta 10 (adultos y jóvenes/niños) en Gran Santa Fe — ideal para expats, familias y práctica de idioma.",
+        cred4Desc: "Doy las sesiones en inglés o francés (con español de apoyo) en mi jardín privado, sesiones de 1 a 4 personas y grupos hasta 10 (adultos y jóvenes/niños) en Gran Santa Fe — ideal para expats, familias y práctica de idioma.",
         photosTitle: "Mi recorrido — en imágenes",
         photo1Cap: "Mi victoria con mi equipo y la bandera de Francia — Los Hermanos MMA",
         photo2Cap: "En la jaula, en pleno combate — el striking que te enseño",
@@ -534,7 +536,7 @@
         ],
         summaryHeader: "Resumen de tu Solicitud",
         sumDiscLbl: "Disciplina:",
-        sumFocusLbl: "Enfoque:",
+        sumFocusLbl: "Objetivo:",
         sumFmtLbl: "Formato:",
         sumDtLbl: "Fecha y Hora:",
         sumPriceLbl: "Tarifa total:",
@@ -559,7 +561,7 @@
         waName: "Nombre",
         waPhone: "WhatsApp",
         waDisc: "Disciplina",
-        waFocus: "Enfoque",
+        waFocus: "Objetivo",
         waFmt: "Formato",
         waDt: "Fecha y Horario",
         waLvl: "Nivel",
@@ -576,7 +578,7 @@
         how1Title: "Reserva en 4 pasos",
         how1Desc: "Elige disciplina, formato, fecha y horario — y envíalo por WhatsApp en 1 minuto.",
         how2Title: "Sesión de 50 minutos",
-        how2Desc: "50 minutos efectivos, con 10 minutos de preparación entre sesiones para que cada atleta empiece a tiempo.",
+        how2Desc: "50 minutos efectivos, con 10 minutos de transición entre sesiones para que cada atleta empiece a tiempo.",
         how3Title: "Confirmación por WhatsApp",
         how3Desc: "Yo confirmo tu horario por WhatsApp. El pago se realiza al confirmar.",
         langTitle: "Entrena en inglés o francés — y practica el idioma",
@@ -609,12 +611,12 @@
         cred2Desc: "I was Team MVP, Offensive Player of the Year, and led the team in touchdowns & rushing yards (Leigh Miners UK).",
         cred3Title: "Youth American & Flag Football Coach",
         cred3Desc: "Former youth American football coach in England, at the Leigh Miners Academy (U10 & U11 age groups).",
-        cred4Title: "My private garden studio • Coaching in EN / FR",
-        cred4Desc: "I coach in English or French (with basic Spanish support) in my private garden studio — 1–4 athletes in private sessions, groups of up to 10 (adults & youth/kids) in Gran Santa Fe — great for expats, families & language practice.",
+        cred4Title: "My private garden studio • Coaching EN / FR",
+        cred4Desc: "I coach in English or French (with Spanish support) in my private garden studio — 1–4 athletes in private sessions, groups of up to 10 (adults & youth/kids) in Gran Santa Fe — great for expats, families & language practice.",
         photosTitle: "My journey — in pictures",
         photo1Cap: "My victory with my team and the French flag — Los Hermanos MMA",
         photo2Cap: "In the cage, mid-fight — the striking I teach you",
-        photo3Cap: "With my brother at heart Joseph — Los Hermanos MMA",
+        photo3Cap: "With Joseph, my brother at heart — Los Hermanos MMA",
         photo4Cap: "Coaching my wife Janelle — this is how I guide you in every session",
         photo5Cap: "American football — stiff-arm mid-game, #26, Leigh Miners",
         step1Title: "Choose Your Discipline & Goal",
@@ -626,7 +628,7 @@
         founders12: "✓ 12-session pack ($3,480 MXN) + 1 free session + my 6-week program PDF free",
         foundersValid: "Valid 3 months from opening (until 14 March 2027).",
         step3Title: "Select Date & Time Slot",
-        calHint: "Pick a day this week (Mon–Sat • 50 min/session)",
+        calHint: "Pick a day of the week (Mon–Sat • 50 min/session)",
         openingNote: "📅 Opening: Monday, December 14, 2026 — bookings open that day.",
         prevWeek: "Previous week",
         nextWeek: "Next week",
@@ -653,7 +655,7 @@
         ],
         summaryHeader: "Booking Summary",
         sumDiscLbl: "Discipline:",
-        sumFocusLbl: "Focus:",
+        sumFocusLbl: "Goal:",
         sumFmtLbl: "Format:",
         sumDtLbl: "Date & Time:",
         sumPriceLbl: "Total rate:",
@@ -678,7 +680,7 @@
         waName: "Name",
         waPhone: "WhatsApp",
         waDisc: "Discipline",
-        waFocus: "Focus",
+        waFocus: "Goal",
         waFmt: "Format",
         waDt: "Date & Time",
         waLvl: "Level",
@@ -695,8 +697,8 @@
         how1Title: "Book in 4 steps",
         how1Desc: "Pick your discipline, format, date and time — then send it via WhatsApp in 1 minute.",
         how2Title: "50-minute session",
-        how2Desc: "50 active minutes, with a 10-minute prep window between sessions so every athlete starts on time.",
-        how3Title: "Confirmed on WhatsApp",
+        how2Desc: "50 active minutes, with a 10-minute transition window between sessions so every athlete starts on time.",
+        how3Title: "Confirmation on WhatsApp",
         how3Desc: "I confirm your slot on WhatsApp. Payment is arranged upon confirmation.",
         langTitle: "Train in English or French — and practise the language",
         diffKicker: "The GM26 difference",
@@ -719,7 +721,7 @@
         stat2Lbl: "pers. / séance",
         stat3Lbl: "disciplines",
         stat4Lbl: "+ ES en soutien",
-        coachTag: "Head Coach & Fondateur",
+        coachTag: "Coach Principal & Fondateur",
         coachTitle: "À propos de moi • Grivel (#26)",
         coachBio: "Je suis coach français, 15 ans en Angleterre. Je suis athlète compétiteur et coach international (France, Royaume-Uni et Mexique). Je donne mes séances 100 % en français ou en anglais, avec l’espagnol en soutien. J’adapte chaque séance aussi bien aux adultes qu’aux enfants et aux jeunes à Gran Santa Fe.",
         cred1Title: "Combattant Semi-Pro MMA (Palmarès 4-1)",
@@ -729,7 +731,7 @@
         cred3Title: "Coach Jeunes Football Américain & Flag",
         cred3Desc: "Ancien coach jeunes de football américain en Angleterre, à l’académie des Leigh Miners (catégories U10 et U11).",
         cred4Title: "Mon jardin privé • Coaching FR / EN",
-        cred4Desc: "Je donne mes séances en français ou en anglais (avec soutien basique en espagnol) dans mon jardin privé (1 à 4 pers. en séance privée, groupes jusqu'à 10, adultes et enfants/jeunes) à Gran Santa Fe, idéal pour expats, familles et pratique des langues.",
+        cred4Desc: "Je donne mes séances en français ou en anglais (avec l’espagnol en soutien) dans mon jardin privé (1 à 4 pers. en séance privée, groupes jusqu'à 10, adultes et enfants/jeunes) à Gran Santa Fe, idéal pour expats, familles et pratique des langues.",
         photosTitle: "Mon parcours — en images",
         photo1Cap: "Ma victoire avec mon équipe et le drapeau français — Los Hermanos MMA",
         photo2Cap: "Dans la cage, en plein combat — le striking que je t'enseigne",
@@ -750,7 +752,7 @@
         prevWeek: "Semaine précédente",
         nextWeek: "Semaine suivante",
         slotsLabel: "Créneaux disponibles :",
-        bookedLabel: "Complet",
+        bookedLabel: "Réservé",
         step4Title: "Tes Infos et Confirmation",
         labelName: "Nom de l'Athlète *",
         placeholderName: "Ex. Carlos / Wayne",
@@ -785,7 +787,7 @@
         rulesTitle: "Règles du Lab & Politiques",
         rules: [
           "<strong>Durée exacte :</strong> Chaque séance dure 50 minutes effectives avec 10 minutes de battement entre deux créneaux.",
-          "<strong>Équipement :</strong> Baskets de sport (ou crampons pour le foot), tenue adaptée, eau et serviette. Apporte tes gants/bandes si tu en as.",
+          "<strong>Équipement :</strong> Apporte des baskets de sport (ou des crampons pour le foot), une tenue adaptée, de l’eau et une serviette. Apporte tes gants/bandes si tu en as.",
           "<strong>Annulation & Report :</strong> Prévenir au moins <strong>12 heures à l'avance</strong> pour reporter sans frais.",
           "<strong>Ponctualité :</strong> Arriver 5 minutes avant. Tout retard ne prolonge pas la séance afin de respecter le créneau suivant.",
           "<strong>Adresse exacte :</strong> Je te l'envoie sur WhatsApp dès que ton créneau à Gran Santa Fe, Mérida est validé."
@@ -802,23 +804,23 @@
         waDt: "Date et Heure",
         waLvl: "Niveau",
         waLang: "Langue",
-        waPrice: "Tarif Estimé",
+        waPrice: "Tarif estimé",
         waNote: "Note",
         waFooter: "Ce créneau est-il disponible ?",
         daysShort: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
         monthsShort: ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"],
-        syncing: "Mise à jour agenda...",
+        syncing: "Mise à jour de l’agenda...",
                 synced: "Agenda en direct ✓",
         howTitle: "Comment ça marche ?",
         howKicker: "Simple · Rapide · Sans abonnement",
         how1Title: "Réserve en 4 étapes",
         how1Desc: "Choisis ta discipline, ton format, ta date et ton créneau — puis envoie ta demande sur WhatsApp en 1 minute.",
         how2Title: "Séance de 50 minutes",
-        how2Desc: "50 minutes effectives, avec 10 minutes de préparation entre les séances pour que chaque athlète commence à l’heure.",
+        how2Desc: "50 minutes effectives, avec 10 minutes de transition entre les séances pour que chaque athlète commence à l’heure.",
         how3Title: "Confirmation sur WhatsApp",
         how3Desc: "Je confirme ton créneau sur WhatsApp. Le règlement se fait à la confirmation.",
         langTitle: "Entraîne-toi en français ou en anglais — et pratique la langue",
-        diffKicker: "Le + GM26",
+        diffKicker: "La différence GM26",
         langEsChip: "🇪🇸 Espagnol — soutien",
         langDesc: "Je coache mes séances 100 % en français ou en anglais, avec l’espagnol en soutien si besoin. Tu fais du sport avec moi et tu pratiques la langue en même temps. Idéal pour les expats, les familles et les Mexicains qui veulent progresser en anglais ou en français.",
         pricingNote: "Duo et groupe : prix total à partager entre les athlètes, pas par personne. Séance d’évaluation : 150 $ MXN, une seule fois.",
@@ -854,12 +856,12 @@
       {
         id: 'fitness',
         icon: '⚡',
-        name: { es: 'Preparación Física y Acondicionamiento', en: 'Strength, Conditioning & Fat Loss', fr: 'Préparation Physique & Remise en Forme' },
-        tagline: { es: 'Fuerza funcional, resistencia metabólica y recomposición física.', en: 'Functional strength, metabolic conditioning & body recomposition.', fr: 'Force fonctionnelle, cardio métabolique et perte de gras.' },
+        name: { es: 'Preparación Física y Acondicionamiento', en: 'Strength & Conditioning', fr: 'Préparation Physique & Remise en Forme' },
+        tagline: { es: 'Fuerza funcional, resistencia metabólica y recomposición física.', en: 'Functional strength, metabolic conditioning & body recomposition.', fr: 'Force fonctionnelle, cardio métabolique et recomposition physique.' },
         focuses: [
-          { es: 'Quema de Grasa y HIIT Atlético', en: 'Fat Loss & Athletic HIIT', fr: 'Perte de Gras & HIIT Athlétique', desc: { es: 'Circuitos metabólicos de alta intensidad sin impacto innecesario.', en: 'High-output metabolic circuits tailored to your fitness level.', fr: 'Circuits métaboliques haute intensité adaptés à ton niveau.' } },
+          { es: 'Quema de Grasa y HIIT Atlético', en: 'Fat Loss & Athletic HIIT', fr: 'Perte de Gras & HIIT Athlétique', desc: { es: 'Circuitos metabólicos de alta intensidad adaptados a tu nivel.', en: 'High-output metabolic circuits tailored to your fitness level.', fr: 'Circuits métaboliques haute intensité adaptés à ton niveau.' } },
           { es: 'Fuerza Funcional y Core', en: 'Functional Strength & Core', fr: 'Force Fonctionnelle & Gainage', desc: { es: 'Potencia corporal, estabilidad lumbar y prevención de lesiones.', en: 'Total-body power, core stability & injury resilience.', fr: 'Puissance globale, gainage profond et prévention des blessures.' } },
-          { es: 'Movilidad y Acondicionamiento Base', en: 'Mobility & Base Conditioning', fr: 'Mobilité & Conditionnement de Base', desc: { es: 'Recuperación de ritmo, flexibilidad activa y resistencia base.', en: 'Rebuilding stamina, active mobility & movement confidence.', fr: 'Reprise du rythme, mobilité active et endurance de base.' } }
+          { es: 'Movilidad y Acondicionamiento Base', en: 'Mobility & Base Conditioning', fr: 'Mobilité & Conditionnement de Base', desc: { es: 'Recuperación de ritmo, flexibilidad activa y resistencia base.', en: 'Rebuilding rhythm, active mobility & base endurance.', fr: 'Reprise du rythme, mobilité active et endurance de base.' } }
         ]
       }
     ];
@@ -871,7 +873,7 @@
         name: { es: 'Sesión de Evaluación / Descubrimiento', en: 'Evaluation / Discovery Session', fr: 'Séance Découverte / Évaluation' },
         desc: { es: '1ª sesión diagnóstica (50 min) para evaluar tu nivel y definir objetivos.', en: '1st diagnostic session (50 min) to assess your level & set goals.', fr: '1re séance bilan (50 min) pour évaluer ton niveau et fixer tes objectifs.' },
         price: '$150 MXN',
-        badge: { es: 'NUEVO ATLETA', en: 'FIRST-TIMER', fr: '1RE SÉANCE' }
+        badge: { es: 'NUEVO ATLETA', en: 'FIRST-TIMER', fr: 'NOUVEL ATHLÈTE' }
       },
       {
         id: '1on1',
@@ -1038,8 +1040,10 @@
       });
 
       const langSelect = document.getElementById('session-lang');
+      const langValues = ['English', 'Français', 'Español'];
       t.sessionLangOptions.forEach((optText, idx) => {
         langSelect.options[idx].text = optText;
+        langSelect.options[idx].value = langValues[idx];
       });
 
       document.getElementById('summary-header').textContent = t.summaryHeader;

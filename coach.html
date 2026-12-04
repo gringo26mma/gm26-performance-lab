@@ -161,10 +161,11 @@
     }
 
     function sendQuickClientReply(type) {
-      const clientName = (document.getElementById('qr-client-name').value.trim() || 'Atleta');
+      const lang = document.getElementById('qr-lang').value;
+      const defaultName = lang === 'en' ? 'Athlete' : lang === 'fr' ? 'Athlète' : 'Atleta';
+      const clientName = (document.getElementById('qr-client-name').value.trim() || defaultName);
       const rawPhone = document.getElementById('qr-client-phone').value.trim();
       const slotInfo = document.getElementById('qr-slot-info').value.trim();
-      const lang = document.getElementById('qr-lang').value;
       const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
       if (!cleanPhone) { alert("Entre le numéro WhatsApp du client (ex: +52 999...)"); document.getElementById('qr-client-phone').focus(); return; }
       let msg = '';
