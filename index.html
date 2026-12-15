@@ -959,8 +959,9 @@
 
     function getSlotsForDow(dow) {
       const slots = [];
-      const startHour = dow === 6 ? 7 : 6;
-      const endHour = dow === 6 ? 12 : 19;
+      // Lundi-samedi : 6h00-19h50. Dimanche ferme.
+      const startHour = 6;
+      const endHour = 19;
       for (let h = startHour; h <= endHour; h++) {
         const hh = String(h).padStart(2, '0');
         slots.push(`${hh}:00 - ${hh}:50`);
