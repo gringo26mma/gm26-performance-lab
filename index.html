@@ -1253,20 +1253,31 @@
       updateSummary();
     }
 
+    // Indisponibilites reelles de Grivel (pas de faux bookings) :
+    // - recurrent : mardi, mercredi, jeudi a partir de 18h (entrainements enfants)
+    // - ponctuel : mardi 15 dec 2026, 14h-16h ; jeudi 17 dec 2026, 10h-13h
+    function isSlotUnavailable(dayObj, slot) {
+      const hour = parseInt(slot.slice(0, 2), 10);
+      if ([2, 3, 4].includes(dayObj.dow) && hour >= 18) return true;
+      if (dayObj.dateStr === '2026-12-15' && hour >= 14 && hour < 16) return true;
+      if (dayObj.dateStr === '2026-12-17' && hour >= 10 && hour < 13) return true;
+      return BOOKED_SLOTS.includes(`${dayObj.dateStr}|${slot}`);
+    }
+
     function renderSlots() {
       const dayObj = CALENDAR_DAYS.find(d => d.dateStr === selectedDateStr) || CALENDAR_DAYS[0];
       const t = I18N[currentLang];
       document.getElementById('selected-date-label').textContent = `${t.daysShort[dayObj.dow]} ${dayObj.dayNum} ${t.monthsShort[dayObj.monthIdx]} ${dayObj.year}`;
 
       const slots = getSlotsForDow(dayObj.dow);
-      if (!selectedSlotStr || BOOKED_SLOTS.includes(`${dayObj.dateStr}|${selectedSlotStr}`)) {
-        const firstFree = slots.find(s => !BOOKED_SLOTS.includes(`${dayObj.dateStr}|${s}`));
+      if (!selectedSlotStr || isSlotUnavailable(dayObj, selectedSlotStr)) {
+        const firstFree = slots.find(s => !isSlotUnavailable(dayObj, s));
         selectedSlotStr = firstFree || '';
       }
 
       const grid = document.getElementById('slots-grid');
       grid.innerHTML = slots.map(slot => {
-        const isBooked = BOOKED_SLOTS.includes(`${dayObj.dateStr}|${slot}`);
+        const isBooked = isSlotUnavailable(dayObj, slot);
         const isSel = !isBooked && slot === selectedSlotStr;
 
 if (isBooked) {
