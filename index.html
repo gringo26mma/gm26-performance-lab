@@ -467,7 +467,7 @@
     let selectedDisciplineId = 'football';
     let selectedFocusIndex = 0;
     let selectedFormatId = 'eval';
-    let selectedDateStr = '2026-12-14';
+    let selectedDateStr = '';
     let selectedSlotStr = '';
 
     const I18N = {
@@ -917,8 +917,13 @@
     ];
 
     function generateCalendarDays() {
-      const start = new Date(2026, 11, 14); // Monday Dec 14, 2026
-      const end = new Date(2027, 2, 14);   // 3 months ahead
+      // Le calendrier demarre toujours aujourd'hui (heure de Merida) :
+      // les jours passes disparaissent tout seuls, sans intervention.
+      const opening = new Date(2026, 11, 14); // Monday Dec 14, 2026
+      const nowMerida = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Mexico_City' }));
+      const today = new Date(nowMerida.getFullYear(), nowMerida.getMonth(), nowMerida.getDate());
+      const start = today > opening ? today : opening;
+      const end = new Date(start.getFullYear(), start.getMonth() + 3, start.getDate()); // rolling 3 months
       const days = [];
       let cur = new Date(start);
       while (cur <= end) {
@@ -942,13 +947,14 @@
 
     const CALENDAR_DAYS = generateCalendarDays();
 
-    // Pagination par semaine : 6 jours (lun-sam) par page, en partant du
-    // lundi 14 dec 2026. CALENDAR_DAYS commence un lundi et ne contient pas
-    // de dimanche, donc chaque semaine est un bloc de 6 jours.
+    // Pagination par semaine civile (lun-sam). La premiere semaine peut
+    // etre partielle puisque le calendrier demarre aujourd'hui.
     const CALENDAR_WEEKS = [];
-    for (let i = 0; i < CALENDAR_DAYS.length; i += 6) {
-      CALENDAR_WEEKS.push(CALENDAR_DAYS.slice(i, i + 6));
-    }
+    CALENDAR_DAYS.forEach(d => {
+      if (d.dow === 1 || CALENDAR_WEEKS.length === 0) CALENDAR_WEEKS.push([]);
+      CALENDAR_WEEKS[CALENDAR_WEEKS.length - 1].push(d);
+    });
+    selectedDateStr = CALENDAR_DAYS[0] ? CALENDAR_DAYS[0].dateStr : '';
     let currentWeekIndex = 0;
 
     function getSlotsForDow(dow) {
