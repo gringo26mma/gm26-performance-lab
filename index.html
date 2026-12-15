@@ -1258,6 +1258,10 @@
     // - ponctuel : mardi 15 dec 2026, 14h-16h ; jeudi 17 dec 2026, 10h-13h
     function isSlotUnavailable(dayObj, slot) {
       const hour = parseInt(slot.slice(0, 2), 10);
+      // Aujourd'hui, les creneaux deja commences ne sont plus reservables.
+      const nowMerida = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Mexico_City' }));
+      const todayStr = `${nowMerida.getFullYear()}-${String(nowMerida.getMonth() + 1).padStart(2, '0')}-${String(nowMerida.getDate()).padStart(2, '0')}`;
+      if (dayObj.dateStr === todayStr && hour <= nowMerida.getHours()) return true;
       if ([2, 3, 4].includes(dayObj.dow) && hour >= 18) return true;
       if (dayObj.dateStr === '2026-12-15' && hour >= 14 && hour < 16) return true;
       if (dayObj.dateStr === '2026-12-17' && hour >= 10 && hour < 13) return true;
